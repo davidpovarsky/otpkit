@@ -17,13 +17,23 @@ struct AdvancedOptionsSheet: View {
     @State private var selectedDate: Date = Date()
     @State private var selectedTime: Date = Date()
 
+    private let routeOptionsContent: (@MainActor () -> AnyView)?
+
+    init(routeOptionsContent: (@MainActor () -> AnyView)? = nil) {
+        self.routeOptionsContent = routeOptionsContent
+    }
+
     var body: some View {
         NavigationStack {
             Form {
                 departureTimeSection
                 accessibilitySection
-                routeOptimizationSection
-                walkingDistanceSection
+                if let routeOptionsContent {
+                    routeOptionsContent()
+                } else {
+                    routeOptimizationSection
+                    walkingDistanceSection
+                }
             }
             .navigationTitle(
                 OTPLoc("bottom.advanced_options", comment: "Title of the trip options sheet")
@@ -38,6 +48,7 @@ struct AdvancedOptionsSheet: View {
                 }
             }
         }
+        .accessibilityIdentifier("otp.advanced_options")
         .onAppear(perform: syncWithViewModel)
     }
 }
@@ -147,6 +158,7 @@ private extension AdvancedOptionsSheet {
             dismiss()
         }
         .foregroundColor(theme.secondaryColor)
+        .accessibilityIdentifier("otp.advanced_options.cancel")
         .accessibilityLabel(
             OTPLoc("advanced_options.cancel_accessibility",
                    comment: "Cancel button accessibility label")
@@ -160,6 +172,7 @@ private extension AdvancedOptionsSheet {
         }
         .fontWeight(.semibold)
         .foregroundColor(theme.primaryColor)
+        .accessibilityIdentifier("otp.advanced_options.save")
         .accessibilityLabel(OTPLoc("advanced_options.save_accessibility", comment: "Done button accessibility label"))
     }
 }

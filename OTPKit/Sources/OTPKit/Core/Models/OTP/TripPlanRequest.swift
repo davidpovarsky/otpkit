@@ -18,7 +18,7 @@ import Foundation
 import CoreLocation
 
 /// Represents a request for trip planning with all necessary parameters
-public struct TripPlanRequest: Codable, Hashable {
+public struct TripPlanRequest: Codable, Hashable, Sendable {
     /// The starting location coordinates
     public let origin: CLLocationCoordinate2D
     /// The destination location coordinates

@@ -8,7 +8,7 @@
 import Foundation
 
 /// Represents different transportation modes available for trip planning
-public enum TransportMode: String, CaseIterable, Codable {
+public enum TransportMode: String, CaseIterable, Codable, Sendable {
     /// Public transit (bus, train, etc.)
     case transit = "TRANSIT"
     /// Walking

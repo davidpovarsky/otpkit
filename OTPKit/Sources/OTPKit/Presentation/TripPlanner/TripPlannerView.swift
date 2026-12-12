@@ -28,6 +28,7 @@ public struct TripPlannerView: View {
     private let chrome: TripPlannerChrome
 
     private let onClose: VoidBlock?
+    private let routeOptionsContent: (@MainActor () -> AnyView)?
 
     /// Initializes the TripPlannerView with a map provider, configuration, and optional locations
     /// This is the main entry point for using OTPKit
@@ -41,6 +42,8 @@ public struct TripPlannerView: View {
     ///     selection alone.
     ///   - chrome: Whether the view supplies its own navigation container, title and
     ///     close button. Defaults to `.standalone`.
+    ///   - routeOptionsContent: Optional provider-owned route preference sections.
+    ///     Time selection and accessibility keep OTPKit's standard behavior.
     ///   - onClose: A callback invoked when the close button is tapped. Leave it nil
     ///     when `chrome` is `.embedded`, which renders no close button and so can
     ///     never call it.
@@ -50,6 +53,7 @@ public struct TripPlannerView: View {
         origin: Location? = nil,
         destination: Location? = nil,
         chrome: TripPlannerChrome = .standalone,
+        routeOptionsContent: (@MainActor () -> AnyView)? = nil,
         onClose: VoidBlock? = nil
     ) {
         // Only a supplied value is applied. Assigning nil here would clear the
@@ -66,6 +70,7 @@ public struct TripPlannerView: View {
         self._mapCoordinator = StateObject(wrappedValue: mapCoordinator)
         self.chrome = chrome
         self.onClose = onClose
+        self.routeOptionsContent = routeOptionsContent
     }
 
     public var body: some View {
@@ -196,7 +201,7 @@ private extension TripPlannerView {
             )
 
         case .advancedOptions:
-            AdvancedOptionsSheet()
+            AdvancedOptionsSheet(routeOptionsContent: routeOptionsContent)
         }
     }
 }

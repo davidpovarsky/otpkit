@@ -116,6 +116,7 @@ public class TripPlanner {
             origin: origin,
             destination: destination,
             chrome: chrome,
+            routeOptionsContent: otpConfig.routeOptionsContent,
             onClose: onClose)
 
         return view

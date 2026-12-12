@@ -75,7 +75,8 @@ struct TripOptionsSummaryView: View {
         }
 
         // Route Preference
-        if tripPlannerVM.routePreference != .fastestTrip {
+        if tripPlannerVM.config.routeOptionsContent == nil,
+           tripPlannerVM.routePreference != .fastestTrip {
             summaries.append(OptionSummary(
                 id: "route",
                 icon: tripPlannerVM.routePreference.iconName,
@@ -84,7 +85,8 @@ struct TripOptionsSummaryView: View {
         }
 
         // Walking Distance
-        if tripPlannerVM.maxWalkingDistance != .oneMile {
+        if tripPlannerVM.config.routeOptionsContent == nil,
+           tripPlannerVM.maxWalkingDistance != .oneMile {
             summaries.append(OptionSummary(
                 id: "walking",
                 icon: "figure.walk",
