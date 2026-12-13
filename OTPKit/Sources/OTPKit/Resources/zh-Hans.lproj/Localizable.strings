@@ -327,3 +327,9 @@
 /* Provider-supplied prices; the passenger category comes from the provider. */
 "fares.ticket_prices" = "票价";
 "fares.passenger_profile" = "乘客类别";
+
+/* Provider-supplied service updates */
+"service_updates.title" = "服务动态";
+"service_updates.unavailable" = "服务动态信息暂不可用。";
+"service_updates.partial" = "部分服务动态信息暂不可用。";
+"service_updates.in_effect" = "有效期：%@ 至 %@";

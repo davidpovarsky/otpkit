@@ -328,3 +328,9 @@
 /* Provider-supplied prices; the passenger category comes from the provider. */
 "fares.ticket_prices" = "Giá vé";
 "fares.passenger_profile" = "Đối tượng hành khách";
+
+/* Provider-supplied service updates */
+"service_updates.title" = "Thông báo dịch vụ";
+"service_updates.unavailable" = "Thông tin thông báo dịch vụ hiện không có.";
+"service_updates.partial" = "Một phần thông tin thông báo dịch vụ hiện không có.";
+"service_updates.in_effect" = "Có hiệu lực từ %@ đến %@";

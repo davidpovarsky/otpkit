@@ -59,6 +59,9 @@ public struct Itinerary: Codable, Hashable {
     /// Optional prices supplied by the provider. Missing prices are unknown.
     public let fareQuotes: [FareQuote]?
 
+    /// Optional provider service updates, with explicit collection completeness.
+    public let serviceAlerts: ItineraryServiceAlerts?
+
     public init(
         duration: Int,
         startTime: Date,
@@ -72,7 +75,8 @@ public struct Itinerary: Codable, Hashable {
         elevationGained: Double = 0.0,
         transfers: Int,
         legs: [Leg],
-        fareQuotes: [FareQuote]? = nil
+        fareQuotes: [FareQuote]? = nil,
+        serviceAlerts: ItineraryServiceAlerts? = nil
     ) {
         self.duration = duration
         self.startTime = startTime
@@ -87,6 +91,7 @@ public struct Itinerary: Codable, Hashable {
         self.transfers = transfers
         self.legs = legs
         self.fareQuotes = fareQuotes
+        self.serviceAlerts = serviceAlerts
     }
 
     /// Array of `Leg` objects with walk less than 1 minute in duration removed

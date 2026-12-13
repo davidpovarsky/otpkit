@@ -529,3 +529,9 @@
 /* Provider-supplied prices; the passenger category comes from the provider. */
 "fares.ticket_prices" = "מחירי כרטיסים";
 "fares.passenger_profile" = "פרופיל נוסע";
+
+/* Provider-supplied service updates */
+"service_updates.title" = "עדכוני שירות";
+"service_updates.unavailable" = "מידע על עדכוני שירות אינו זמין.";
+"service_updates.partial" = "חלק מהמידע על עדכוני השירות אינו זמין.";
+"service_updates.in_effect" = "בתוקף מ־%@ עד %@";
