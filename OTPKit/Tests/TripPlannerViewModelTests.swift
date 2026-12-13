@@ -43,7 +43,8 @@ struct TripPlannerViewModelTests {
     func createViewModel(
         enabledModes: [TransportMode] = [.transit, .walk, .bike],
         mockAPIService: TestFixtures.MockAPIService? = nil,
-        notificationCenter: NotificationCenter = .default
+        notificationCenter: NotificationCenter = .default,
+        currentLocationProvider: @escaping @MainActor () async -> Location? = { nil }
     ) -> TripPlannerViewModel {
         // Clear UserDefaults before each test to ensure clean state
         let defaults = UserDefaults.standard
@@ -61,7 +62,8 @@ struct TripPlannerViewModelTests {
             config: config,
             apiService: apiService,
             mapCoordinator: mapCoordinator,
-            notificationCenter: notificationCenter
+            notificationCenter: notificationCenter,
+            currentLocationProvider: currentLocationProvider
         )
     }
 
@@ -138,6 +140,25 @@ struct TripPlannerViewModelTests {
     }
 
     // MARK: - Computed Properties Tests
+
+    @Test("selectedOriginTitle prompts to choose an origin when nil")
+    func selectedOriginTitleWhenNil() {
+        let viewModel = createViewModel()
+
+        #expect(viewModel.selectedOriginTitle == OTPLoc("bottom.choose_origin", comment: ""))
+        #expect(viewModel.selectedOriginTitle != OTPLoc("location_picker.current_location_title", comment: ""))
+    }
+
+    @Test("selectedOriginTitle returns the selected origin's title when set")
+    func selectedOriginTitleWhenSet() {
+        let viewModel = createViewModel()
+
+        viewModel.selectedOrigin = Location.currentLocation(from: CLLocationCoordinate2D(latitude: 47.6062, longitude: -122.3321))
+        #expect(viewModel.selectedOriginTitle == OTPLoc("location_picker.current_location_title", comment: ""))
+
+        viewModel.selectedOrigin = TestHelpers.location(title: "Pike Place Market")
+        #expect(viewModel.selectedOriginTitle == "Pike Place Market")
+    }
 
     @Test("canPlanTrip returns false when origin is nil")
     func canPlanTripWithoutOrigin() {
@@ -541,6 +562,148 @@ struct TripPlannerViewModelTests {
         #expect(viewModel.activeSheet == nil) // Should dismiss sheet
     }
 
+    @Test("handleLocationSelection clears stale itineraries when destination or origin changes")
+    func handleLocationSelectionClearsStaleItinerariesOnChange() {
+        let viewModel = createViewModel()
+        let originA = TestHelpers.location(title: "Seattle Theatre", lat: 47.613, lon: -122.332)
+        let destinationB = TestHelpers.location(title: "Seattle Aquarium", lat: 47.607, lon: -122.343)
+        let destinationC = TestHelpers.location(title: "Space Needle", lat: 47.620, lon: -122.349)
+        let originD = TestHelpers.location(title: "Pike Place Market", lat: 47.609, lon: -122.342)
+
+        viewModel.selectedOrigin = originA
+        viewModel.selectedDestination = destinationB
+        viewModel.tripPlanResponse = TestHelpers.response(with: [TestHelpers.itinerary()])
+        viewModel.selectedItinerary = TestHelpers.itinerary()
+
+        // Changing destination clears stale itineraries
+        viewModel.handleLocationSelection(destinationC, for: .destination)
+        #expect(viewModel.selectedDestination == destinationC)
+        #expect(viewModel.tripPlanResponse == nil)
+        #expect(viewModel.selectedItinerary == nil)
+
+        // Changing origin also clears stale itineraries
+        viewModel.tripPlanResponse = TestHelpers.response(with: [TestHelpers.itinerary()])
+        viewModel.selectedItinerary = TestHelpers.itinerary()
+        viewModel.handleLocationSelection(originD, for: .origin)
+        #expect(viewModel.selectedOrigin == originD)
+        #expect(viewModel.tripPlanResponse == nil)
+        #expect(viewModel.selectedItinerary == nil)
+    }
+
+    @Test("handleLocationSelection clears a displayed route, posts itineraryPreviewEnded, and keeps pins")
+    func handleLocationSelectionClearsDisplayedRouteAndKeepsPins() {
+        let mapProvider = MockMapProvider()
+        let mapCoordinator = MapCoordinator(mapProvider: mapProvider)
+        let center = NotificationCenter()
+        var previewEndedCount = 0
+        let token = center.addObserver(forName: Notifications.itineraryPreviewEnded, object: nil, queue: nil) { _ in
+            previewEndedCount += 1
+        }
+        defer { center.removeObserver(token) }
+
+        let viewModel = TripPlannerViewModel(
+            config: TestFixtures.makeOTPConfiguration(),
+            apiService: TestFixtures.MockAPIService(),
+            mapCoordinator: mapCoordinator,
+            notificationCenter: center
+        )
+
+        let originA = TestHelpers.location(title: "Seattle Theatre", lat: 47.613, lon: -122.332)
+        let destinationB = TestHelpers.location(title: "Seattle Aquarium", lat: 47.607, lon: -122.343)
+        let destinationC = TestHelpers.location(title: "Space Needle", lat: 47.620, lon: -122.349)
+
+        viewModel.handleLocationSelection(originA, for: .origin)
+        viewModel.handleLocationSelection(destinationB, for: .destination)
+        // Changing endpoints when no route is displayed must not post itineraryPreviewEnded.
+        #expect(previewEndedCount == 0)
+
+        viewModel.tripPlanResponse = TestHelpers.response(with: [TestHelpers.itinerary()])
+        viewModel.handleTripStarted(TestHelpers.itinerary())
+        #expect(mapCoordinator.displayedItinerary != nil)
+
+        let clearCallsBefore = mapProvider.clearAllRoutesCalls
+        mapProvider.addAnnotationCalls.removeAll()
+
+        viewModel.handleLocationSelection(destinationC, for: .destination)
+
+        #expect(viewModel.tripPlanResponse == nil)
+        #expect(viewModel.selectedItinerary == nil)
+        #expect(mapCoordinator.displayedItinerary == nil)
+        #expect(mapProvider.clearAllRoutesCalls > clearCallsBefore)
+        #expect(previewEndedCount == 1)
+        #expect(mapProvider.addAnnotationCalls.contains { $0.identifier == "origin" && $0.title == originA.title })
+        #expect(mapProvider.addAnnotationCalls.contains { $0.identifier == "destination" && $0.title == destinationC.title })
+    }
+
+    @Test("handleLocationSelection preserves itineraries when re-selecting the same location")
+    func handleLocationSelectionPreservesItinerariesWhenUnchanged() {
+        let viewModel = createViewModel()
+        let destination = TestHelpers.location(title: "Seattle Aquarium", lat: 47.607, lon: -122.343)
+        viewModel.selectedDestination = destination
+        viewModel.tripPlanResponse = TestHelpers.response(with: [TestHelpers.itinerary()])
+
+        viewModel.handleLocationSelection(destination, for: .destination)
+
+        #expect(viewModel.tripPlanResponse != nil)
+    }
+
+    @Test("handleLocationSelection cancels an in-flight plan so stale results cannot land")
+    func handleLocationSelectionCancelsInFlightPlan() async {
+        let mockAPIService = TestFixtures.MockAPIService()
+        mockAPIService.mockResponse = TestHelpers.response(with: [TestHelpers.itinerary()])
+        let viewModel = createViewModel(mockAPIService: mockAPIService)
+        viewModel.selectedOrigin = TestHelpers.location(title: "Seattle Theatre", lat: 47.613, lon: -122.332)
+        viewModel.selectedDestination = TestHelpers.location(title: "Seattle Aquarium", lat: 47.607, lon: -122.343)
+
+        viewModel.planTrip()
+        let inFlight = viewModel.activePlanTask
+
+        viewModel.handleLocationSelection(
+            TestHelpers.location(title: "Space Needle", lat: 47.620, lon: -122.349),
+            for: .destination
+        )
+        await inFlight?.value
+
+        #expect(viewModel.tripPlanResponse == nil)
+        #expect(viewModel.isLoading == false)
+    }
+
+    @Test("selectTransportMode clears stale itineraries only when the mode changes")
+    func selectTransportModeClearsStaleItinerariesOnChange() {
+        let viewModel = createViewModel(enabledModes: [.transit, .walk, .bike])
+        viewModel.tripPlanResponse = TestHelpers.response(with: [TestHelpers.itinerary()])
+
+        viewModel.selectTransportMode(.transit)
+        #expect(viewModel.tripPlanResponse != nil)
+
+        viewModel.selectTransportMode(.walk)
+        #expect(viewModel.tripPlanResponse == nil)
+    }
+
+    @Test("planTrip network error clears previous successful trip plan")
+    func planTripNetworkErrorClearsPreviousSuccessfulPlan() async {
+        let mockAPIService = TestFixtures.MockAPIService()
+        mockAPIService.mockResponse = TestHelpers.response(with: [TestHelpers.itinerary()])
+
+        let viewModel = createViewModel(mockAPIService: mockAPIService)
+        viewModel.selectedOrigin = TestHelpers.location(title: "Origin")
+        viewModel.selectedDestination = TestHelpers.location(title: "Destination")
+
+        viewModel.planTrip()
+        await waitForLoadingComplete(viewModel)
+        #expect(viewModel.tripPlanResponse != nil)
+
+        mockAPIService.shouldThrowError = true
+        mockAPIService.mockError = OTPKitError.apiError("Offline")
+
+        viewModel.planTrip()
+        await waitForLoadingComplete(viewModel)
+
+        #expect(viewModel.tripPlanResponse == nil)
+        #expect(viewModel.showingError == true)
+        #expect(viewModel.isLoading == false)
+    }
+
     // MARK: - Itinerary Handling Tests
 
     @Test("clearPreview clears selected itinerary")
@@ -763,5 +926,63 @@ struct TripPlannerViewModelTests {
         #expect(viewModel.departureTime == nil)
         #expect(viewModel.departureDate == nil)
         #expect(viewModel.activeSheet == nil)
+    }
+
+    // MARK: - End Trip Tests
+
+    @Test("endTrip restores current location as origin so another trip can be planned")
+    func endTripRestoresCurrentLocationOrigin() async {
+        let here = TestHelpers.location(title: "Here")
+        let viewModel = createViewModel(currentLocationProvider: { here })
+        viewModel.selectedOrigin = TestHelpers.location(title: "Origin")
+        viewModel.selectedDestination = TestHelpers.location(title: "Destination")
+
+        await viewModel.endTrip()
+
+        #expect(viewModel.selectedOrigin?.title == "Here")
+        #expect(viewModel.selectedDestination == nil)
+
+        viewModel.selectedDestination = TestHelpers.location(title: "New Destination")
+        #expect(viewModel.canPlanTrip == true)
+    }
+
+    @Test("endTrip leaves origin nil when no location is available")
+    func endTripWithoutLocation() async {
+        let viewModel = createViewModel(currentLocationProvider: { nil })
+        viewModel.selectedOrigin = TestHelpers.location(title: "Origin")
+
+        await viewModel.endTrip()
+
+        #expect(viewModel.selectedOrigin == nil)
+        #expect(viewModel.selectedOriginTitle == OTPLoc("bottom.choose_origin", comment: ""))
+    }
+
+    @Test("endTrip keeps an origin chosen while the location lookup was in flight")
+    func endTripKeepsOriginChosenDuringLookup() async {
+        let chosen = TestHelpers.location(title: "Chosen")
+        var viewModel: TripPlannerViewModel?
+        viewModel = createViewModel(currentLocationProvider: {
+            // The rider picks an origin before the location fix arrives.
+            viewModel?.selectedOrigin = chosen
+            return TestHelpers.location(title: "Here")
+        })
+
+        await viewModel?.endTrip()
+
+        #expect(viewModel?.selectedOrigin?.title == "Chosen")
+    }
+
+    @Test("endTrip sets no origin when the planner is reset during the location lookup")
+    func endTripIgnoresLookupAfterReset() async {
+        var viewModel: TripPlannerViewModel?
+        viewModel = createViewModel(currentLocationProvider: {
+            // The rider closes the planner before the location fix arrives.
+            viewModel?.resetTripPlanner()
+            return TestHelpers.location(title: "Here")
+        })
+
+        await viewModel?.endTrip()
+
+        #expect(viewModel?.selectedOrigin == nil)
     }
 }

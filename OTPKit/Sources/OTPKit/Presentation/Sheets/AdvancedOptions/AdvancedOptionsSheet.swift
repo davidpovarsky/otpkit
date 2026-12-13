@@ -14,8 +14,8 @@ struct AdvancedOptionsSheet: View {
     @Environment(\.otpTheme) private var theme
     @EnvironmentObject private var tripPlannerVM: TripPlannerViewModel
 
-    @State private var selectedDate: Date = Date()
-    @State private var selectedTime: Date = Date()
+    @State private var draft = Draft()
+    var didAppear: ((Self) -> Void)?
 
     private let routeOptionsContent: (@MainActor () -> AnyView)?
 
@@ -49,7 +49,10 @@ struct AdvancedOptionsSheet: View {
             }
         }
         .accessibilityIdentifier("otp.advanced_options")
-        .onAppear(perform: syncWithViewModel)
+        .onAppear {
+            syncWithViewModel()
+            didAppear?(self)
+        }
     }
 }
 
@@ -64,16 +67,16 @@ private extension AdvancedOptionsSheet {
                     iconName: preference.iconName,
                     title: preference.title,
                     description: preference.description,
-                    isSelected: tripPlannerVM.timePreference == preference
+                    isSelected: draft.timePreference == preference
                 ) {
-                    tripPlannerVM.timePreference = preference
+                    draft.timePreference = preference
                 }
             }
 
-            if tripPlannerVM.timePreference.requiresTimeSelection {
+            if draft.timePreference.requiresTimeSelection {
                 TimeSelectionView(
-                    selectedDate: $selectedDate,
-                    selectedTime: $selectedTime
+                    selectedDate: $draft.departureDate,
+                    selectedTime: $draft.departureTime
                 )
             }
         }
@@ -90,7 +93,7 @@ private extension AdvancedOptionsSheet {
 
                 Spacer()
 
-                Toggle("", isOn: $tripPlannerVM.isWheelchairAccessible)
+                Toggle("", isOn: $draft.isWheelchairAccessible)
                     .labelsHidden()
                     .tint(theme.primaryColor)
             }
@@ -118,9 +121,9 @@ private extension AdvancedOptionsSheet {
                     iconName: preference.iconName,
                     title: preference.title,
                     description: preference.description,
-                    isSelected: tripPlannerVM.routePreference == preference
+                    isSelected: draft.routePreference == preference
                 ) {
-                    tripPlannerVM.routePreference = preference
+                    draft.routePreference = preference
                 }
             }
         }
@@ -136,7 +139,7 @@ private extension AdvancedOptionsSheet {
                 Picker(
                     OTPLoc("advanced_options.max_walking_distance",
                            comment: "Maximum walking distance picker label"),
-                    selection: $tripPlannerVM.maxWalkingDistance
+                    selection: $draft.maxWalkingDistance
                 ) {
                     ForEach(WalkingDistance.allCases, id: \.self) { distance in
                         Text(distance.title).tag(distance)
@@ -148,7 +151,7 @@ private extension AdvancedOptionsSheet {
                     OTPLoc("advanced_options.max_walking_distance",
                            comment: "Maximum walking distance accessibility label")
                 )
-                .accessibilityValue(tripPlannerVM.maxWalkingDistance.title)
+                .accessibilityValue(draft.maxWalkingDistance.title)
             }
         }
     }
@@ -177,28 +180,82 @@ private extension AdvancedOptionsSheet {
     }
 }
 
+// MARK: - Draft State
+
+extension AdvancedOptionsSheet {
+    /// Buffers edits while the sheet is open so Cancel and swipe-to-dismiss
+    /// leave `TripPlannerViewModel` and `UserDefaults` untouched.
+    struct Draft: Equatable {
+        var timePreference: TimePreference = .leaveNow
+        var departureDate: Date = Date()
+        var departureTime: Date = Date()
+        var isWheelchairAccessible: Bool = false
+        var routePreference: RoutePreference = .fastestTrip
+        var maxWalkingDistance: WalkingDistance = .oneMile
+    }
+}
+
+extension AdvancedOptionsSheet.Draft {
+    @MainActor
+    init(from viewModel: TripPlannerViewModel, now: Date = Date()) {
+        self.timePreference = viewModel.timePreference
+        self.departureDate = viewModel.departureDate ?? now
+        self.departureTime = viewModel.departureTime ?? now
+        self.isWheelchairAccessible = viewModel.isWheelchairAccessible
+        self.routePreference = viewModel.routePreference
+        self.maxWalkingDistance = viewModel.maxWalkingDistance
+    }
+
+    @MainActor
+    func apply(to viewModel: TripPlannerViewModel) {
+        let newDepartureDate: Date?
+        let newDepartureTime: Date?
+        switch timePreference {
+        case .leaveNow:
+            newDepartureDate = nil
+            newDepartureTime = nil
+        case .departAt, .arriveBy:
+            newDepartureDate = departureDate
+            newDepartureTime = departureTime
+        }
+
+        let didChange =
+            viewModel.timePreference != timePreference ||
+            viewModel.departureDate != newDepartureDate ||
+            viewModel.departureTime != newDepartureTime ||
+            viewModel.isWheelchairAccessible != isWheelchairAccessible ||
+            viewModel.routePreference != routePreference ||
+            viewModel.maxWalkingDistance != maxWalkingDistance
+
+        viewModel.timePreference = timePreference
+        if viewModel.isWheelchairAccessible != isWheelchairAccessible {
+            viewModel.isWheelchairAccessible = isWheelchairAccessible
+        }
+        if viewModel.routePreference != routePreference {
+            viewModel.routePreference = routePreference
+        }
+        if viewModel.maxWalkingDistance != maxWalkingDistance {
+            viewModel.maxWalkingDistance = maxWalkingDistance
+        }
+        viewModel.departureDate = newDepartureDate
+        viewModel.departureTime = newDepartureTime
+
+        if didChange {
+            viewModel.invalidateTripPlan()
+        }
+    }
+}
+
 // MARK: - Private Methods
 
 private extension AdvancedOptionsSheet {
 
     func syncWithViewModel() {
-        if let departureDate = tripPlannerVM.departureDate {
-            selectedDate = departureDate
-        }
-        if let departureTime = tripPlannerVM.departureTime {
-            selectedTime = departureTime
-        }
+        draft = Draft(from: tripPlannerVM)
     }
 
     func saveAdvancedOptions() {
-        switch tripPlannerVM.timePreference {
-        case .leaveNow:
-            tripPlannerVM.departureDate = Date()
-            tripPlannerVM.departureTime = Date()
-        case .departAt, .arriveBy:
-            tripPlannerVM.departureDate = selectedDate
-            tripPlannerVM.departureTime = selectedTime
-        }
+        draft.apply(to: tripPlannerVM)
     }
 }
 

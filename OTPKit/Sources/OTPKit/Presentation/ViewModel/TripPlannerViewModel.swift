@@ -100,6 +100,10 @@ public class TripPlannerViewModel: ObservableObject {
     /// NotificationCenter object for sending notifications.
     let notificationCenter: NotificationCenter
 
+    private let currentLocationProvider: @MainActor () async -> Location?
+
+    private var resetCount = 0
+
     /// Flag to prevent saving during initialization
     private var isInitializationComplete = false
 
@@ -108,12 +112,16 @@ public class TripPlannerViewModel: ObservableObject {
         config: OTPConfiguration,
         apiService: APIService,
         mapCoordinator: MapCoordinator,
-        notificationCenter: NotificationCenter = NotificationCenter.default
+        notificationCenter: NotificationCenter = NotificationCenter.default,
+        currentLocationProvider: @escaping @MainActor () async -> Location? = {
+            await LocationManager.shared.getCurrentLocation()
+        }
     ) {
         self.config = config
         self.apiService = apiService
         self.mapCoordinator = mapCoordinator
         self.notificationCenter = notificationCenter
+        self.currentLocationProvider = currentLocationProvider
 
         // Set the first *available* transport mode as default, fallback to transit.
         // (Static helper because computed properties aren't usable until init completes.)
@@ -130,21 +138,11 @@ public class TripPlannerViewModel: ObservableObject {
         self.isInitializationComplete = true
     }
 
-    /// Sets the current location as the origin for trip planning
-    func setCurrentLocationAsOrigin() async {
-        // Checked after the lookup, which can take seconds: an origin the rider
-        // picked in the meantime wins.
-        guard let currentLocation = await LocationManager.shared.getCurrentLocation(),
-              selectedOrigin == nil else { return }
-        selectedOrigin = currentLocation
-        mapCoordinator.setOrigin(currentLocation)
-    }
-
     // MARK: - Computed Properties
 
     /// Title for the selected origin or a placeholder if it is nil
     var selectedOriginTitle: String {
-        selectedOrigin?.title ?? OTPLoc("bottom.current_location", comment: "Placeholder when no origin is chosen")
+        selectedOrigin?.title ?? OTPLoc("bottom.choose_origin", comment: "Placeholder when no origin is chosen")
     }
 
     /// Title for the selected destination or a placeholder if it is nil
@@ -193,6 +191,7 @@ public class TripPlannerViewModel: ObservableObject {
         // force every later trip through a detour with no visible cause.
         if mode != selectedTransportMode {
             viaPoint = nil
+            invalidateTripPlan()
         }
         selectedTransportMode = mode
     }
@@ -300,7 +299,9 @@ public class TripPlannerViewModel: ObservableObject {
             // Classify from the response itself: an itinerariesUpdated observer may change state.
             let isEmpty = response.plan?.itineraries.isEmpty ?? true
             tripPlanResponse = response
-            HapticManager.shared.success()
+            if !isEmpty {
+                HapticManager.shared.success()
+            }
             notificationCenter.post(name: Notifications.itinerariesUpdated, object: nil)
             if isEmpty {
                 postTripPlanEmpty(reason: Notifications.tripPlanEmptyReasonEmpty, for: request)
@@ -311,6 +312,7 @@ public class TripPlannerViewModel: ObservableObject {
     private func handleError(_ error: Error) {
         let otpError = error as? OTPKitError ?? OTPKitError.tripPlanningFailed(error.localizedDescription)
         isLoading = false
+        clearTripPlanResults()
         showError(otpError.displayMessage)
     }
 
@@ -329,29 +331,6 @@ public class TripPlannerViewModel: ObservableObject {
     }
 
     // MARK: - Action Handlers
-
-    /// Handle location selection from various UI components
-    /// Updates the appropriate location (origin/destination) and moves map camera
-    /// - Parameters:
-    ///   - location: The selected location
-    ///   - mode: Whether this is for origin or destination
-    func handleLocationSelection(_ location: Location, for mode: LocationMode) {
-        // Update map with new location
-        switch mode {
-        case .origin:
-            selectedOrigin = location
-            mapCoordinator.setOrigin(location)
-        case .destination:
-            selectedDestination = location
-            mapCoordinator.setDestination(location)
-        }
-
-        // Center map on the new location
-        mapCoordinator.centerOn(coordinate: location.coordinate)
-
-        // Dismiss the current sheet
-        dismissSheet()
-    }
 
     /// Handle itinerary selection (user wants to use this route)
     /// Shows preview on map, dismisses current sheet, and opens route details
@@ -407,6 +386,8 @@ public class TripPlannerViewModel: ObservableObject {
     /// Reset all trip planner state to initial values
     /// Clears locations, itineraries, and returns to clean state
     func resetTripPlanner() {
+        resetCount += 1
+
         // Drop any plan still in flight so its response can't repopulate the cleared state.
         activePlanTask?.cancel()
         activePlanTask = nil
@@ -456,9 +437,86 @@ public class TripPlannerViewModel: ObservableObject {
     }
 }
 
-// MARK: - Ending a Trip
+// MARK: - Current Location & Ending a Trip
 
 extension TripPlannerViewModel {
+    /// Updates the selected origin or destination and its map pin, invalidating any
+    /// stale trip plan when the endpoint actually changes.
+    func setLocation(_ location: Location, for mode: LocationMode) {
+        switch mode {
+        case .origin:
+            guard selectedOrigin != location else { return }
+            selectedOrigin = location
+            mapCoordinator.setOrigin(location)
+        case .destination:
+            guard selectedDestination != location else { return }
+            selectedDestination = location
+            mapCoordinator.setDestination(location)
+        }
+
+        invalidateTripPlan()
+    }
+
+    /// Handle location selection from various UI components.
+    /// Updates the appropriate location (origin/destination), invalidates any stale
+    /// trip plan when the endpoint changed, and moves the map camera.
+    /// - Parameters:
+    ///   - location: The selected location
+    ///   - mode: Whether this is for origin or destination
+    func handleLocationSelection(_ location: Location, for mode: LocationMode) {
+        setLocation(location, for: mode)
+
+        // Center map on the new location
+        mapCoordinator.centerOn(coordinate: location.coordinate)
+
+        // Dismiss the current sheet
+        dismissSheet()
+    }
+
+    /// Drops any displayed or in-flight trip plan when the inputs it was planned for
+    /// change, so stale itineraries cannot be paired with newer endpoints or options.
+    func invalidateTripPlan() {
+        activePlanTask?.cancel()
+        activePlanTask = nil
+        isLoading = false
+        clearTripPlanResults()
+    }
+
+    private func clearTripPlanResults() {
+        tripPlanResponse = nil
+        selectedItinerary = nil
+
+        switch activeSheet {
+        case .directions, .preview:
+            activeSheet = nil
+        case .locationOptions, .search, .advancedOptions, .none:
+            break
+        }
+
+        if mapCoordinator.displayedItinerary != nil {
+            mapCoordinator.clearRoute()
+            notificationCenter.post(name: Notifications.itineraryPreviewEnded, object: nil)
+            if let selectedOrigin {
+                mapCoordinator.setOrigin(selectedOrigin)
+            }
+            if let selectedDestination {
+                mapCoordinator.setDestination(selectedDestination)
+            }
+        }
+    }
+
+    /// Sets the current location as the origin for trip planning
+    func setCurrentLocationAsOrigin() async {
+        let resetCountAtStart = resetCount
+        // Checked after the lookup, which can take seconds: an origin the rider
+        // picked, or a reset, in the meantime wins.
+        guard let currentLocation = await currentLocationProvider(),
+              resetCount == resetCountAtStart,
+              selectedOrigin == nil else { return }
+        selectedOrigin = currentLocation
+        mapCoordinator.setOrigin(currentLocation)
+    }
+
     func endTrip() async {
         resetTripPlanner()
         await setCurrentLocationAsOrigin()
