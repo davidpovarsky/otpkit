@@ -46,6 +46,11 @@ struct ItineraryDetailsView: View {
                             )
                             .padding(.horizontal, 20)
 
+                            if let updates = itinerary.serviceAlerts {
+                                ItineraryServiceAlertsView(serviceAlerts: updates)
+                                    .padding(.horizontal, 20)
+                            }
+
                             if let quotes = itinerary.fareQuotes, !quotes.isEmpty {
                                 FareQuotesView(quotes: quotes)
                                     .padding(.horizontal, 20)

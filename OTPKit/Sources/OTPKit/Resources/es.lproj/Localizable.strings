@@ -328,3 +328,9 @@
 /* Provider-supplied prices; the passenger category comes from the provider. */
 "fares.ticket_prices" = "Precios de los billetes";
 "fares.passenger_profile" = "Perfil del pasajero";
+
+/* Provider-supplied service updates */
+"service_updates.title" = "Actualizaciones del servicio";
+"service_updates.unavailable" = "La información sobre actualizaciones del servicio no está disponible.";
+"service_updates.partial" = "Parte de la información sobre actualizaciones del servicio no está disponible.";
+"service_updates.in_effect" = "En vigor del %@ al %@";

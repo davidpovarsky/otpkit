@@ -328,3 +328,9 @@
 /* Provider-supplied prices; the passenger category comes from the provider. */
 "fares.ticket_prices" = "승차권 가격";
 "fares.passenger_profile" = "승객 유형";
+
+/* Provider-supplied service updates */
+"service_updates.title" = "운행 안내";
+"service_updates.unavailable" = "운행 안내 정보를 사용할 수 없습니다.";
+"service_updates.partial" = "일부 운행 안내 정보를 사용할 수 없습니다.";
+"service_updates.in_effect" = "적용 기간: %@ – %@";
