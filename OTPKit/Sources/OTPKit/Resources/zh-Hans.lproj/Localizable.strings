@@ -323,3 +323,7 @@
 "rail.ride_bike_to_fmt" = "骑行前往%@";
 "rail.drop_off_bike" = "归还单车";
 "rail.ride_distance_duration_fmt" = "%1$@，约%2$@";
+
+/* Provider-supplied prices; the passenger category comes from the provider. */
+"fares.ticket_prices" = "票价";
+"fares.passenger_profile" = "乘客类别";

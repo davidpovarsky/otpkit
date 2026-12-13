@@ -525,3 +525,7 @@
 
 "rail.ride_distance_duration_fmt" = "%1$@, כ-%2$@";
 
+
+/* Provider-supplied prices; the passenger category comes from the provider. */
+"fares.ticket_prices" = "מחירי כרטיסים";
+"fares.passenger_profile" = "פרופיל נוסע";

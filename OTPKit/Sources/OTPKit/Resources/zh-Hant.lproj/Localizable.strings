@@ -324,3 +324,7 @@
 "rail.ride_bike_to_fmt" = "騎行前往%@";
 "rail.drop_off_bike" = "歸還單車";
 "rail.ride_distance_duration_fmt" = "%1$@，約%2$@";
+
+/* Provider-supplied prices; the passenger category comes from the provider. */
+"fares.ticket_prices" = "票價";
+"fares.passenger_profile" = "乘客類別";

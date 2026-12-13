@@ -324,3 +324,7 @@
 "rail.ride_bike_to_fmt" = "Jedź do %@";
 "rail.drop_off_bike" = "Zostaw rower";
 "rail.ride_distance_duration_fmt" = "%1$@, około %2$@";
+
+/* Provider-supplied prices; the passenger category comes from the provider. */
+"fares.ticket_prices" = "Ceny biletów";
+"fares.passenger_profile" = "Profil pasażera";

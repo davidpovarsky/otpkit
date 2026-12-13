@@ -324,3 +324,7 @@
 "rail.ride_bike_to_fmt" = "Sumakay papuntang %@";
 "rail.drop_off_bike" = "Ibalik ang bisikleta";
 "rail.ride_distance_duration_fmt" = "%1$@, mga %2$@";
+
+/* Provider-supplied prices; the passenger category comes from the provider. */
+"fares.ticket_prices" = "Mga presyo ng tiket";
+"fares.passenger_profile" = "Profile ng pasahero";

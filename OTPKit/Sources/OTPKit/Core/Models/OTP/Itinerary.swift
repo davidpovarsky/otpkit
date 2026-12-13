@@ -56,6 +56,9 @@ public struct Itinerary: Codable, Hashable {
     /// Array of `Leg` objects representing individual segments of the itinerary.
     public let legs: [Leg]
 
+    /// Optional prices supplied by the provider. Missing prices are unknown.
+    public let fareQuotes: [FareQuote]?
+
     public init(
         duration: Int,
         startTime: Date,
@@ -68,7 +71,8 @@ public struct Itinerary: Codable, Hashable {
         elevationLost: Double = 0.0,
         elevationGained: Double = 0.0,
         transfers: Int,
-        legs: [Leg]
+        legs: [Leg],
+        fareQuotes: [FareQuote]? = nil
     ) {
         self.duration = duration
         self.startTime = startTime
@@ -82,6 +86,7 @@ public struct Itinerary: Codable, Hashable {
         self.elevationGained = elevationGained
         self.transfers = transfers
         self.legs = legs
+        self.fareQuotes = fareQuotes
     }
 
     /// Array of `Leg` objects with walk less than 1 minute in duration removed

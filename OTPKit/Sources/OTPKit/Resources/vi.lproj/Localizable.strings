@@ -324,3 +324,7 @@
 "rail.ride_bike_to_fmt" = "Đi đến %@";
 "rail.drop_off_bike" = "Trả xe đạp";
 "rail.ride_distance_duration_fmt" = "%1$@, khoảng %2$@";
+
+/* Provider-supplied prices; the passenger category comes from the provider. */
+"fares.ticket_prices" = "Giá vé";
+"fares.passenger_profile" = "Đối tượng hành khách";

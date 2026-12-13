@@ -324,3 +324,7 @@
 "rail.ride_bike_to_fmt" = "Поезжайте до %@";
 "rail.drop_off_bike" = "Верните велосипед";
 "rail.ride_distance_duration_fmt" = "%1$@, около %2$@";
+
+/* Provider-supplied prices; the passenger category comes from the provider. */
+"fares.ticket_prices" = "Стоимость билетов";
+"fares.passenger_profile" = "Категория пассажира";
