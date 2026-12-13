@@ -1,0 +1,73 @@
+# OTPKit · תכנון מסלול
+
+[חזרה למפת המאגר](../../../CODE_ATLAS.md) · [תיקיות מימוש](MODULES.md) · [עץ מלא](TREE.txt) · [מפתח נתיבים](paths.tsv) · [הצהרות נבחרות](symbols.tsv)
+
+**davidpovarsky/otpkit** · [עץ הגרסה](https://github.com/davidpovarsky/otpkit/tree/4503e368cb3819c5921bdb3452d80b2ec55b4a3a/) · 197 נתיבים
+
+`feature/hebrew-localization` · `4503e368cb3819c5921bdb3452d80b2ec55b4a3a`
+
+מקור ההשוואה — [OneBusAway/otpkit](https://github.com/OneBusAway/otpkit/tree/776fc1f455faeae4f64c8db598bc924b2d4ffa5f) · 776fc1f455faeae4f64c8db598bc924b2d4ffa5f
+
+## משימה לדוגמה · הצגת מקטע במסלול נסיעה
+
+| תפקיד | מקום בעץ | דוגמה או הצהרה | השוואת הדוגמה |
+|---|---|---|---|
+| כניסה לספרייה | [`OTPKit/Sources/OTPKit/OTPKit.swift`](https://github.com/davidpovarsky/otpkit/blob/4503e368cb3819c5921bdb3452d80b2ec55b4a3a/OTPKit/Sources/OTPKit/OTPKit.swift) | ↩  | זהה למקור |
+| שירות מסלולים | [`OTPKit/Sources/OTPKit/Network`](https://github.com/davidpovarsky/otpkit/tree/4503e368cb3819c5921bdb3452d80b2ec55b4a3a/OTPKit/Sources/OTPKit/Network) | [`OTPKit/Sources/OTPKit/Network/APIService.swift`](https://github.com/davidpovarsky/otpkit/blob/4503e368cb3819c5921bdb3452d80b2ec55b4a3a/OTPKit/Sources/OTPKit/Network/APIService.swift) [APIService](https://github.com/davidpovarsky/otpkit/blob/4503e368cb3819c5921bdb3452d80b2ec55b4a3a/OTPKit/Sources/OTPKit/Network/APIService.swift#L12) | זהה למקור |
+| דגמי מסלול | [`OTPKit/Sources/OTPKit/Core/Models`](https://github.com/davidpovarsky/otpkit/tree/4503e368cb3819c5921bdb3452d80b2ec55b4a3a/OTPKit/Sources/OTPKit/Core/Models) | [`OTPKit/Sources/OTPKit/Core/Models/Trip.swift`](https://github.com/davidpovarsky/otpkit/blob/4503e368cb3819c5921bdb3452d80b2ec55b4a3a/OTPKit/Sources/OTPKit/Core/Models/Trip.swift) [Trip](https://github.com/davidpovarsky/otpkit/blob/4503e368cb3819c5921bdb3452d80b2ec55b4a3a/OTPKit/Sources/OTPKit/Core/Models/Trip.swift#L11) | זהה למקור |
+| הצגה | [`OTPKit/Sources/OTPKit/Presentation`](https://github.com/davidpovarsky/otpkit/tree/4503e368cb3819c5921bdb3452d80b2ec55b4a3a/OTPKit/Sources/OTPKit/Presentation) | [`OTPKit/Sources/OTPKit/Presentation/TripPlanner.swift`](https://github.com/davidpovarsky/otpkit/blob/4503e368cb3819c5921bdb3452d80b2ec55b4a3a/OTPKit/Sources/OTPKit/Presentation/TripPlanner.swift) [TripPlanner](https://github.com/davidpovarsky/otpkit/blob/4503e368cb3819c5921bdb3452d80b2ec55b4a3a/OTPKit/Sources/OTPKit/Presentation/TripPlanner.swift#L17) | זהה למקור |
+| בדיקות | [`OTPKit/Tests`](https://github.com/davidpovarsky/otpkit/tree/4503e368cb3819c5921bdb3452d80b2ec55b4a3a/OTPKit/Tests) | [`OTPKit/Tests/SmokeTest.swift`](https://github.com/davidpovarsky/otpkit/blob/4503e368cb3819c5921bdb3452d80b2ec55b4a3a/OTPKit/Tests/SmokeTest.swift) [smokeTest](https://github.com/davidpovarsky/otpkit/blob/4503e368cb3819c5921bdb3452d80b2ec55b4a3a/OTPKit/Tests/SmokeTest.swift#L12) | זהה למקור |
+
+בדקו מסלול עם החלפה, הליכה וכותרת בעברית. לשינוי תרגום חפשו את המפתח במשאבים לפני הוספת לוגיקה.
+
+## איפה משלבים שינוי
+
+| תפקיד | מקום בעץ | דוגמה או הצהרה | השוואת הדוגמה |
+|---|---|---|---|
+| מפה | [`OTPKit/Sources/OTPKit/Core/Map`](https://github.com/davidpovarsky/otpkit/tree/4503e368cb3819c5921bdb3452d80b2ec55b4a3a/OTPKit/Sources/OTPKit/Core/Map) | [`OTPKit/Sources/OTPKit/Core/Map/LegPolyline.swift`](https://github.com/davidpovarsky/otpkit/blob/4503e368cb3819c5921bdb3452d80b2ec55b4a3a/OTPKit/Sources/OTPKit/Core/Map/LegPolyline.swift) [LegPolyline](https://github.com/davidpovarsky/otpkit/blob/4503e368cb3819c5921bdb3452d80b2ec55b4a3a/OTPKit/Sources/OTPKit/Core/Map/LegPolyline.swift#L12) | זהה למקור |
+| תרגומים ונכסים | [`OTPKit/Sources/OTPKit/Resources`](https://github.com/davidpovarsky/otpkit/tree/4503e368cb3819c5921bdb3452d80b2ec55b4a3a/OTPKit/Sources/OTPKit/Resources) | [`OTPKit/Sources/OTPKit/Resources/ar.lproj/Localizable.strings`](https://github.com/davidpovarsky/otpkit/blob/4503e368cb3819c5921bdb3452d80b2ec55b4a3a/OTPKit/Sources/OTPKit/Resources/ar.lproj/Localizable.strings)  | נתיב משותף שהשתנה |
+| הדגמה | [`Demo/OTPKitDemo`](https://github.com/davidpovarsky/otpkit/tree/4503e368cb3819c5921bdb3452d80b2ec55b4a3a/Demo/OTPKitDemo) | [`Demo/OTPKitDemo/AppDelegate.swift`](https://github.com/davidpovarsky/otpkit/blob/4503e368cb3819c5921bdb3452d80b2ec55b4a3a/Demo/OTPKitDemo/AppDelegate.swift) [AppDelegate](https://github.com/davidpovarsky/otpkit/blob/4503e368cb3819c5921bdb3452d80b2ec55b4a3a/Demo/OTPKitDemo/AppDelegate.swift#L11) | זהה למקור |
+
+הטבלה מתארת סדר בדיקה מומלץ. הדוגמאות בתיקיות הן נקודות עיון. התאימו את השינוי למחלקה או לממשק הקיימים לאחר בדיקת הקריאות והבעלות.
+
+## לפני כתיבה ובדיקות
+
+1. בדקו את הענף ואת השינויים המקומיים. קראו את הוראות המאגר והוראות התיקיות החלות על הקובץ. 
+2. השוו את שורות היעד למקור ולהיסטוריה. שמרו את קוד המקור ואת החוזים הקיימים. הרחבה מקומית שייכת לשכבת הפורק. נתיב חדש או שונה אינו הוכחת בעלות.
+3. ודאו שהקובץ נכלל ביעד, בחבילה או ברישום הנכון. [`Package.swift`](https://github.com/davidpovarsky/otpkit/blob/4503e368cb3819c5921bdb3452d80b2ec55b4a3a/Package.swift) · [`Demo/OTPKitDemo.xcodeproj/project.pbxproj`](https://github.com/davidpovarsky/otpkit/blob/4503e368cb3819c5921bdb3452d80b2ec55b4a3a/Demo/OTPKitDemo.xcodeproj/project.pbxproj)
+4. התחילו בבדיקה הקרובה לפעולה, שחזרו את המקרה המקורי והוסיפו מקרה גבול. [`OTPKit/Tests`](https://github.com/davidpovarsky/otpkit/tree/4503e368cb3819c5921bdb3452d80b2ec55b4a3a/OTPKit/Tests) · [`OTPKit/Tests/SmokeTest.swift`](https://github.com/davidpovarsky/otpkit/blob/4503e368cb3819c5921bdb3452d80b2ec55b4a3a/OTPKit/Tests/SmokeTest.swift) · [`OTPKit/Tests/ItineraryTests.swift`](https://github.com/davidpovarsky/otpkit/blob/4503e368cb3819c5921bdb3452d80b2ec55b4a3a/OTPKit/Tests/ItineraryTests.swift) · [`OTPKit/Tests/ModelEnumsTests.swift`](https://github.com/davidpovarsky/otpkit/blob/4503e368cb3819c5921bdb3452d80b2ec55b4a3a/OTPKit/Tests/ModelEnumsTests.swift) · [`OTPKit/Tests/OTPKitTestsSetup.swift`](https://github.com/davidpovarsky/otpkit/blob/4503e368cb3819c5921bdb3452d80b2ec55b4a3a/OTPKit/Tests/OTPKitTestsSetup.swift)
+5. ודאו שההפרש כולל רק את השינוי שלכם. תעדו גרסה, קבצים ובדיקות בפועל.
+
+```sh
+git status --short --branch
+git rev-parse HEAD
+git log -5 --oneline -- "OTPKit/Sources/OTPKit/OTPKit.swift"
+git diff --check
+```
+
+## עץ ברמה העליונה
+
+```text
+  .github/  (1)
+  .swiftpm/  (2)
+  Demo/  (17)
+  OTPKit/  (167)
+  Package.swift
+  docs/  (1)
+```
+
+## אינדקס לפי שמות ונתיבים
+
+| סוג משוער | כמות | דוגמאות |
+|---|---:|---|
+| בדיקות | 33 | [`OTPKit/Tests/SmokeTest.swift`](https://github.com/davidpovarsky/otpkit/blob/4503e368cb3819c5921bdb3452d80b2ec55b4a3a/OTPKit/Tests/SmokeTest.swift) · [`OTPKit/Tests/ItineraryTests.swift`](https://github.com/davidpovarsky/otpkit/blob/4503e368cb3819c5921bdb3452d80b2ec55b4a3a/OTPKit/Tests/ItineraryTests.swift) |
+| בנייה וכלים | 11 | [`Package.swift`](https://github.com/davidpovarsky/otpkit/blob/4503e368cb3819c5921bdb3452d80b2ec55b4a3a/Package.swift) · [`.swiftlint.yml`](https://github.com/davidpovarsky/otpkit/blob/4503e368cb3819c5921bdb3452d80b2ec55b4a3a/.swiftlint.yml) |
+| מימוש נוסף | 23 | [`Demo/OTPKitDemo/AppDelegate.swift`](https://github.com/davidpovarsky/otpkit/blob/4503e368cb3819c5921bdb3452d80b2ec55b4a3a/Demo/OTPKitDemo/AppDelegate.swift) · [`Demo/OTPKitDemo/SceneDelegate.swift`](https://github.com/davidpovarsky/otpkit/blob/4503e368cb3819c5921bdb3452d80b2ec55b4a3a/Demo/OTPKitDemo/SceneDelegate.swift) |
+| מצב ובקרים | 6 | [`Demo/OTPKitDemo/OTPDemoViewController.swift`](https://github.com/davidpovarsky/otpkit/blob/4503e368cb3819c5921bdb3452d80b2ec55b4a3a/Demo/OTPKitDemo/OTPDemoViewController.swift) · [`Demo/OTPKitDemo/OnboardingViewController.swift`](https://github.com/davidpovarsky/otpkit/blob/4503e368cb3819c5921bdb3452d80b2ec55b4a3a/Demo/OTPKitDemo/OnboardingViewController.swift) |
+| מודלים וחוזים | 33 | [`OTPKit/Sources/OTPKit/Core/Models/Trip.swift`](https://github.com/davidpovarsky/otpkit/blob/4503e368cb3819c5921bdb3452d80b2ec55b4a3a/OTPKit/Sources/OTPKit/Core/Models/Trip.swift) · [`OTPKit/Sources/OTPKit/Core/Models/OTPThemeConfiguration.swift`](https://github.com/davidpovarsky/otpkit/blob/4503e368cb3819c5921bdb3452d80b2ec55b4a3a/OTPKit/Sources/OTPKit/Core/Models/OTPThemeConfiguration.swift) |
+| מסכים ותצוגה | 45 | [`OTPKit/Sources/OTPKit/Presentation/TripPlanner.swift`](https://github.com/davidpovarsky/otpkit/blob/4503e368cb3819c5921bdb3452d80b2ec55b4a3a/OTPKit/Sources/OTPKit/Presentation/TripPlanner.swift) · [`OTPKit/Sources/OTPKit/Core/Map/RouteNameAnnotationView.swift`](https://github.com/davidpovarsky/otpkit/blob/4503e368cb3819c5921bdb3452d80b2ec55b4a3a/OTPKit/Sources/OTPKit/Core/Map/RouteNameAnnotationView.swift) |
+| שירותים וגישור | 11 | [`OTPKit/Sources/OTPKit/Network/APIService.swift`](https://github.com/davidpovarsky/otpkit/blob/4503e368cb3819c5921bdb3452d80b2ec55b4a3a/OTPKit/Sources/OTPKit/Network/APIService.swift) · [`OTPKit/Sources/OTPKit/Network/URLDataLoader.swift`](https://github.com/davidpovarsky/otpkit/blob/4503e368cb3819c5921bdb3452d80b2ec55b4a3a/OTPKit/Sources/OTPKit/Network/URLDataLoader.swift) |
+| ניווט ופעולות | 1 | [`OTPKit/Sources/OTPKit/Core/Map/MapCoordinator.swift`](https://github.com/davidpovarsky/otpkit/blob/4503e368cb3819c5921bdb3452d80b2ec55b4a3a/OTPKit/Sources/OTPKit/Core/Map/MapCoordinator.swift) |
+| רכיבי ממשק | 6 | [`OTPKit/Sources/OTPKit/Presentation/TopControls/RouteInputRow.swift`](https://github.com/davidpovarsky/otpkit/blob/4503e368cb3819c5921bdb3452d80b2ec55b4a3a/OTPKit/Sources/OTPKit/Presentation/TopControls/RouteInputRow.swift) · [`OTPKit/Sources/OTPKit/Presentation/Buttons/LocationOptionButton.swift`](https://github.com/davidpovarsky/otpkit/blob/4503e368cb3819c5921bdb3452d80b2ec55b4a3a/OTPKit/Sources/OTPKit/Presentation/Buttons/LocationOptionButton.swift) |
+
+העץ משקף את גרסת המקור שלפני הוספת המדריך. הסיווג האוטומטי הוא כלי איתור. סימוני ההצהרות נלקחו מסריקה טקסטואלית של קובצי מפתח לפי מזהה Git. היקף הבדיקות במדריך הוא המלצה בלבד.

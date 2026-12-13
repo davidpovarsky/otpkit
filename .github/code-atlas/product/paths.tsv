@@ -1,0 +1,198 @@
+path	category	comparison	object	mode	bytes
+.github/workflows/test.yaml	בדיקות	זהה למקור	7dec6117398a3c795407e1f5d66e2cc9d3b5ad1a	100644	1739
+.gitignore	אחר	זהה למקור	67387e06885fef73a9458b1a8ab5ac3020757ace	100644	100
+.pre-commit-config.yaml	בנייה וכלים	זהה למקור	10a05b182693a6f3618e4dc5697667e2e861fbcd	100644	646
+.swiftlint.yml	בנייה וכלים	זהה למקור	110073da3d1c413f2b1fb0bd568b260dc394c5f9	100644	174
+.swiftpm/xcode/package.xcworkspace/contents.xcworkspacedata	בנייה וכלים	זהה למקור	919434a6254f0e9651f402737811be6634a03e9c	100644	135
+.swiftpm/xcode/xcshareddata/xcschemes/OTPKit.xcscheme	בנייה וכלים	זהה למקור	a617e39c9c6caaf2021a04dc8acc1ce66041483c	100644	2895
+CLAUDE.md	תיעוד וראיות	זהה למקור	63f621c6d5098b51c0bbbe3f2a0f22b4d3a2be67	100644	5390
+Demo/OTPKitDemo-Info.plist	בנייה וכלים	זהה למקור	aa39fe1d92c8be14694f6109e4d04f716ff385ff	100644	1532
+Demo/OTPKitDemo.xcodeproj/project.pbxproj	בנייה וכלים	זהה למקור	862e7db4aa8f3b6279f222abcf727a429eb4e0fd	100644	18504
+Demo/OTPKitDemo.xcodeproj/project.xcworkspace/contents.xcworkspacedata	אחר	זהה למקור	919434a6254f0e9651f402737811be6634a03e9c	100644	135
+Demo/OTPKitDemo.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved	בנייה וכלים	זהה למקור	751bc9cf7d5cd38003ea656553efd0ffc2602b96	100644	393
+Demo/OTPKitDemo.xcodeproj/xcshareddata/xcschemes/OTPKitDemo.xcscheme	בנייה וכלים	זהה למקור	d4f17fdad9d15e95c82bd3ae368df86f50385cd9	100644	3576
+Demo/OTPKitDemo/AppDelegate.swift	מימוש נוסף	זהה למקור	0381a023e8fefd1f819d497c6c23d31c1682711a	100644	238
+Demo/OTPKitDemo/Assets.xcassets/AccentColor.colorset/Contents.json	משאבים ותרגום	זהה למקור	e66a5406429ddaa8440c16dbd8cb2c819683b9fd	100644	225
+Demo/OTPKitDemo/Assets.xcassets/AppIcon.appiconset/AppIcon.png	משאבים ותרגום	זהה למקור	209a275bc632d396eb6a410347c17d54e809564b	100644	958822
+Demo/OTPKitDemo/Assets.xcassets/AppIcon.appiconset/Contents.json	משאבים ותרגום	זהה למקור	5081081c5632f5661953dd52e5aaa34e02f38cad	100644	1463
+Demo/OTPKitDemo/Assets.xcassets/Contents.json	משאבים ותרגום	זהה למקור	73c00596a7fca3f3d4bdd64053b69d86745f9e10	100644	63
+Demo/OTPKitDemo/Assets.xcassets/obaTheme.colorset/Contents.json	משאבים ותרגום	זהה למקור	a02e811530e11e95f328a6120db1c6f0f58cf29e	100644	689
+Demo/OTPKitDemo/OTPDemoViewController.swift	מצב ובקרים	זהה למקור	63bd91a1b0452a46f925f0d3543c591d8fb74a35	100644	7857
+Demo/OTPKitDemo/OTPKitDemo.entitlements	בנייה וכלים	זהה למקור	f2ef3ae0265b40c475e8ef90e3a311c31786c594	100644	322
+Demo/OTPKitDemo/OnboardingViewController.swift	מצב ובקרים	זהה למקור	01101912b32ba5be66169081b9fbb236209f0fbd	100644	5645
+Demo/OTPKitDemo/SceneDelegate.swift	מימוש נוסף	זהה למקור	9e346d5d76d83b1b10bcf159b1880bd9bf3001b8	100644	2219
+Demo/OTPKitDemo/_SEA_10_Layover.gpx	אחר	זהה למקור	3ab7c3b39a4927e8ff62adb55c8c143d020d4ef7	100644	389
+Demo/OTPKitDemo/models/OTPRegionInfo.swift	מודלים וחוזים	זהה למקור	d2fb63adffd60bd6115ce5287e9f99f8101155b3	100644	2262
+LICENSE	אחר	זהה למקור	cf5bd11a7c7d9849ee54dfd9914ab53fac513c15	100644	571
+OTPKit.xctestplan	אחר	זהה למקור	d21e4d6a1d0932ba14e64443e3cbb6feb5063e71	100644	430
+OTPKit/.gitignore	אחר	זהה למקור	0023a5340637983755c8c19c18cc2c2bb1dbda1c	100644	159
+OTPKit/Sources/OTPKit/Core/Enums.swift	מימוש נוסף	זהה למקור	722fa70101ba9de8efe84380f4f9743c88a13809	100644	446
+OTPKit/Sources/OTPKit/Core/Extensions/ColorExtension.swift	מימוש נוסף	זהה למקור	e9ed0015893e4fca0048dba55297d4eb978dc297	100644	920
+OTPKit/Sources/OTPKit/Core/Extensions/DateFormatterExtension.swift	מימוש נוסף	זהה למקור	e5197ad52cc34e582053bc34c6c4ef93c8865dc0	100644	3117
+OTPKit/Sources/OTPKit/Core/Extensions/Logger.swift	מימוש נוסף	זהה למקור	5a947ec693361226f2836317e25ef9727146f9cb	100644	205
+OTPKit/Sources/OTPKit/Core/Extensions/MKPointOfInterestCategory.swift	מימוש נוסף	זהה למקור	f9f815cfc99161fbdf5ab1ef14319ce93356905e	100644	3612
+OTPKit/Sources/OTPKit/Core/Extensions/StringExtension.swift	מימוש נוסף	זהה למקור	53d8f5fc1627038cb707526345d8e21df0dfb25b	100644	1656
+OTPKit/Sources/OTPKit/Core/Extensions/UIColor.swift	מימוש נוסף	זהה למקור	9978a03222f95e734df3b5f9d16421abda02af0b	100644	1039
+OTPKit/Sources/OTPKit/Core/Helper/Haptic/HapticManager.swift	מימוש נוסף	זהה למקור	58ee927913dfa4ce04f028ee308b11911d77f1c5	100644	1842
+OTPKit/Sources/OTPKit/Core/Helper/Location/LocationManager.swift	מימוש נוסף	נתיב משותף שהשתנה	bceb2d6a905923e1381e8a6c60de5c6d3f9734ee	100644	6346
+OTPKit/Sources/OTPKit/Core/Helper/Location/SearchManager.swift	מימוש נוסף	זהה למקור	0975282b14ffced5998ef93ca62714385935434f	100644	4138
+OTPKit/Sources/OTPKit/Core/Map/IntermediateStopAnnotationView.swift	מסכים ותצוגה	זהה למקור	5e5013bba0658af92a8315fee8eead9abb45cd13	100644	5005
+OTPKit/Sources/OTPKit/Core/Map/LegPolyline.swift	מימוש נוסף	זהה למקור	9e308782508f5736978e7d6ccca572be1b3e739a	100644	358
+OTPKit/Sources/OTPKit/Core/Map/MKMapViewAdapter.swift	שירותים וגישור	זהה למקור	e1e383ed1a2b96ee77367e4775f3b61a86fea525	100644	11804
+OTPKit/Sources/OTPKit/Core/Map/MKMapViewRepresentable.swift	מימוש נוסף	זהה למקור	2f5c963ce99a89f072e6df868333c4ad29f6dc7b	100644	4200
+OTPKit/Sources/OTPKit/Core/Map/MapCoordinator.swift	ניווט ופעולות	זהה למקור	c1b29cc560dc80ba2c5934485d992bd4d21f242e	100644	15116
+OTPKit/Sources/OTPKit/Core/Map/OTPMapProvider.swift	מצב ובקרים	זהה למקור	e5b591104bc601dd53ba04f1d340610de3b8d189	100644	7552
+OTPKit/Sources/OTPKit/Core/Map/OTPPointAnnotation.swift	מימוש נוסף	זהה למקור	ed44b1b0d6bb14185d98f3edd55f2e98bb5871e5	100644	476
+OTPKit/Sources/OTPKit/Core/Map/RouteNameAnnotationView.swift	מסכים ותצוגה	זהה למקור	b5e3167eed0161785b9c9438d7bba2912a9174d4	100644	1944
+OTPKit/Sources/OTPKit/Core/Models/Helpers/DebugDescriptionBuilder.swift	מודלים וחוזים	זהה למקור	23da77642f0aecc79603f033b26269279752a2a3	100644	1424
+OTPKit/Sources/OTPKit/Core/Models/OTP/ErrorResponse.swift	מודלים וחוזים	זהה למקור	3587d8dc48d14be3cff0e38b719a47b1dfb4b3f6	100644	5171
+OTPKit/Sources/OTPKit/Core/Models/OTP/Itinerary.swift	מודלים וחוזים	נתיב משותף שהשתנה	fd99764a37d40a826ba5ffbb6d3547a53ec769c0	100644	5388
+OTPKit/Sources/OTPKit/Core/Models/OTP/Leg.swift	מודלים וחוזים	נתיב משותף שהשתנה	7fd7230b7c9fc3f46b05e2ec34375b085707d749	100644	11486
+OTPKit/Sources/OTPKit/Core/Models/OTP/LegGeometry.swift	מודלים וחוזים	נתיב משותף שהשתנה	bd239efea434ae3099e9ff4457f5d7356c8b248e	100644	505
+OTPKit/Sources/OTPKit/Core/Models/OTP/LegMode.swift	מודלים וחוזים	נתיב משותף שהשתנה	8f883ea792152b3e86b0436e0418b98e6c91c6c8	100644	3358
+OTPKit/Sources/OTPKit/Core/Models/OTP/Location.swift	מודלים וחוזים	זהה למקור	7ccf8be09f5e2cd4a40c85b73203139211fdfd97	100644	1989
+OTPKit/Sources/OTPKit/Core/Models/OTP/OTPResponse.swift	מודלים וחוזים	נתיב משותף שהשתנה	fd02e95f16993f4e185fc465a677134a65ea0642	100644	1330
+OTPKit/Sources/OTPKit/Core/Models/OTP/Place.swift	מודלים וחוזים	זהה למקור	bbed44f9828e503c02e98918c20aeb96e892c0b3	100644	1934
+OTPKit/Sources/OTPKit/Core/Models/OTP/Plan.swift	מודלים וחוזים	נתיב משותף שהשתנה	646ae7d47ed13ff12ba2b030edd130a21b3b6e36	100644	1390
+OTPKit/Sources/OTPKit/Core/Models/OTP/RealTimeStatus.swift	מודלים וחוזים	זהה למקור	c10c8c625090376470d1cbbce275e2f10e840efd	100644	3080
+OTPKit/Sources/OTPKit/Core/Models/OTP/RelativeDirection.swift	מודלים וחוזים	זהה למקור	da9f6b4390b4c67130b6a75a01ed5a91cda9855f	100644	4920
+OTPKit/Sources/OTPKit/Core/Models/OTP/RentalVehicle.swift	מודלים וחוזים	זהה למקור	1751008695b224661191d0549ff730e7994a905f	100644	1887
+OTPKit/Sources/OTPKit/Core/Models/OTP/RequestParameters.swift	מודלים וחוזים	נתיב משותף שהשתנה	53974f6c27e81255df954bc6d0cdcd6ad368d59f	100644	2292
+OTPKit/Sources/OTPKit/Core/Models/OTP/RoutePreference.swift	מודלים וחוזים	זהה למקור	6a2ca6a4bb91af63181201fae6153f6eed9c58fb	100644	1611
+OTPKit/Sources/OTPKit/Core/Models/OTP/Step.swift	מודלים וחוזים	נתיב משותף שהשתנה	8fd33e7add08d9f7a5f7b9a802655b092f22c8c3	100644	1708
+OTPKit/Sources/OTPKit/Core/Models/OTP/TimePreference.swift	מודלים וחוזים	זהה למקור	cc3ae87697952e83f0618d29b8d0d78fdb8b3f72	100644	2102
+OTPKit/Sources/OTPKit/Core/Models/OTP/TransportMode.swift	מודלים וחוזים	זהה למקור	56c1a57895c0e1cd0ba6625ccffbade698aa2bce	100644	3532
+OTPKit/Sources/OTPKit/Core/Models/OTP/TripPlanRequest.swift	מודלים וחוזים	זהה למקור	984e6a69e3b9f54fd48073213fd529f7a7a7a9e5	100644	7030
+OTPKit/Sources/OTPKit/Core/Models/OTP/VehicleFormFactor.swift	מודלים וחוזים	זהה למקור	0cc7032f6b96c5a6d1488843c9ec6d2af79662f5	100644	2042
+OTPKit/Sources/OTPKit/Core/Models/OTP/VehicleRental.swift	מודלים וחוזים	זהה למקור	544e8cd2224e2ad301ed86f77dd5da80082d17db	100644	5874
+OTPKit/Sources/OTPKit/Core/Models/OTP/VehicleRentalBoundingBox.swift	מודלים וחוזים	זהה למקור	69e73bdb13b25b47044689441da9d9782f454061	100644	1350
+OTPKit/Sources/OTPKit/Core/Models/OTP/VehicleRentalFetchResult.swift	מודלים וחוזים	זהה למקור	0c728bf3dd66b15bd4030a630d8150447f0ae2fd	100644	1320
+OTPKit/Sources/OTPKit/Core/Models/OTP/VehicleRentalSnapshot.swift	מודלים וחוזים	זהה למקור	13df5d20f6fd1cf5a08791ca64fe77dd5bbd981b	100644	2073
+OTPKit/Sources/OTPKit/Core/Models/OTP/VehicleRentalStation.swift	מודלים וחוזים	זהה למקור	fabb2d30f0b4e5d2da0b9b9946d2e18e36b91221	100644	2748
+OTPKit/Sources/OTPKit/Core/Models/OTP/VehicleRentalSupportingTypes.swift	מודלים וחוזים	זהה למקור	046772b8b6e10abc5fab3c379f634ec72376bfbb	100644	3039
+OTPKit/Sources/OTPKit/Core/Models/OTP/WalkingDistance.swift	מודלים וחוזים	זהה למקור	d9965f1ea6554f6485fbe17cb623bc85cb2c517e	100644	1311
+OTPKit/Sources/OTPKit/Core/Models/OTPThemeConfiguration.swift	מודלים וחוזים	זהה למקור	46441507c1f960bb3e22c646041bf22af9ecfdac	100644	941
+OTPKit/Sources/OTPKit/Core/Models/Polyline/Polyline.swift	מודלים וחוזים	זהה למקור	e19352e70dad283ff130984c7e72d63ceebd781b	100644	13882
+OTPKit/Sources/OTPKit/Core/Models/Trip.swift	מודלים וחוזים	זהה למקור	a6db7b28f8ab845c3de925eb4416cdf3529a055b	100644	317
+OTPKit/Sources/OTPKit/Core/Notifications.swift	מימוש נוסף	זהה למקור	db62d6c205b41a0197f57693f9ce23968fd4bfe4	100644	2214
+OTPKit/Sources/OTPKit/Core/OTPConfiguration.swift	מימוש נוסף	זהה למקור	b40ab8033fdd61f0d30ff43ebc33d22fb9fa36cb	100644	2001
+OTPKit/Sources/OTPKit/Core/Previews/PreviewHelpers.swift	מימוש נוסף	זהה למקור	c9c0ef738d5a914418e13596e927c6f36aa89f56	100644	4991
+OTPKit/Sources/OTPKit/Core/Services/UserDefaultsServices.swift	שירותים וגישור	נתיב משותף שהשתנה	b03ee138b0b4a89d2588e1c1b8d9d0d661e5765f	100644	9222
+OTPKit/Sources/OTPKit/Core/TripProgress/TripProgress.swift	מימוש נוסף	נתיב משותף שהשתנה	7fcb190515dc089ad9c390407570eed9338de306	100644	17327
+OTPKit/Sources/OTPKit/Core/Types/OTPKitError.swift	מודלים וחוזים	זהה למקור	81fc359babf339ea21c4aa8d65ebe22b2898c53e	100644	2353
+OTPKit/Sources/OTPKit/Core/Types/Types.swift	מודלים וחוזים	זהה למקור	b1814d5d5efddc55037c4fa581e18beaba638d5b	100644	151
+OTPKit/Sources/OTPKit/Core/Utilities/Formatters.swift	מימוש נוסף	זהה למקור	933271e464c1cc5dda67d9bed9b712e04685f2df	100644	4179
+OTPKit/Sources/OTPKit/Core/Utilities/Localization.swift	מימוש נוסף	זהה למקור	9a9213027360cf5b6f207ff599b4d7f44c793244	100644	1898
+OTPKit/Sources/OTPKit/Core/Utilities/Utilities.swift	מימוש נוסף	זהה למקור	22a27d295d398a76d076739f7d1f72df40fd9c79	100644	143
+OTPKit/Sources/OTPKit/Network/APIService.swift	שירותים וגישור	זהה למקור	f2333c110d801b3599972fddf607e31982663b42	100644	565
+OTPKit/Sources/OTPKit/Network/APIServiceSupport.swift	שירותים וגישור	זהה למקור	f68f444e7fffa2efcfd6891d9592b55759c44afe	100644	2496
+OTPKit/Sources/OTPKit/Network/GraphQLAPIService.swift	שירותים וגישור	נתיב משותף שהשתנה	0dc2c0c2c59981087cd4d3620666812638098cb9	100644	13111
+OTPKit/Sources/OTPKit/Network/GraphQLPlanResponse.swift	שירותים וגישור	נתיב משותף שהשתנה	893688c4bbb646337fa064038298a1cd24f68d8d	100644	7139
+OTPKit/Sources/OTPKit/Network/GraphQLRentalsResponse.swift	שירותים וגישור	זהה למקור	2897550310d90cb0e1d567f55a3b6922cc507943	100644	2262
+OTPKit/Sources/OTPKit/Network/RestAPIService.swift	שירותים וגישור	זהה למקור	43472f2b26deed12226323cd96ff1476e877efa4	100644	4127
+OTPKit/Sources/OTPKit/Network/URLDataLoader.swift	שירותים וגישור	זהה למקור	8a978fad4aeab589090be4d94e1dd415d4622d89	100644	969
+OTPKit/Sources/OTPKit/Network/VehicleRentalService.swift	שירותים וגישור	זהה למקור	7473512b16869df0a0f4538b35209a1583de0559	100644	1949
+OTPKit/Sources/OTPKit/Network/VehicleRentalSource.swift	שירותים וגישור	זהה למקור	c8309461fa6760d76e054e41be91095bbb094b1d	100644	10256
+OTPKit/Sources/OTPKit/OTPKit.swift	מימוש נוסף	זהה למקור	08b22b80fc09c74de68ca032ebf72cf3136712e8	100644	71
+OTPKit/Sources/OTPKit/Presentation/Buttons/LocationOptionButton.swift	רכיבי ממשק	זהה למקור	b3cf6e0f171f31ec8d94354e6ac21d097578ac5d	100644	1626
+OTPKit/Sources/OTPKit/Presentation/Common/Error/ErrorCardModifier.swift	מסכים ותצוגה	זהה למקור	a2b07dbf91f7a732d90ea4c82e89b86ef1853ad5	100644	1182
+OTPKit/Sources/OTPKit/Presentation/Common/Error/ErrorCardView.swift	מסכים ותצוגה	זהה למקור	cf2dedfbc15abc5553efda2aefdf8aa7d67e0321	100644	1542
+OTPKit/Sources/OTPKit/Presentation/Common/Loading/LoadingOverlay.swift	מסכים ותצוגה	זהה למקור	241aa459a846f3c89c02e27c8e5fe09f83eebcca	100644	821
+OTPKit/Sources/OTPKit/Presentation/Common/PageHeaderView.swift	מסכים ותצוגה	זהה למקור	bbf179d59b0334ef505764bf14460041d57b3da6	100644	889
+OTPKit/Sources/OTPKit/Presentation/PanelHostingController.swift	מצב ובקרים	זהה למקור	264fc04cf6d4f2cd559a9200d41e2bb4e65c6236	100644	2298
+OTPKit/Sources/OTPKit/Presentation/Sheets/AdvancedOptions/AdvancedOptionsSheet.swift	מסכים ותצוגה	נתיב משותף שהשתנה	052bb010c0898aa890ce0611bf3b1a61b65decaa	100644	6679
+OTPKit/Sources/OTPKit/Presentation/Sheets/AdvancedOptions/Components/OptionRowView.swift	מסכים ותצוגה	זהה למקור	025f7268e2370bd8e33d3ae71b3c90831f798974	100644	2562
+OTPKit/Sources/OTPKit/Presentation/Sheets/AdvancedOptions/Components/TimeSelectionView.swift	מסכים ותצוגה	זהה למקור	989ba9eda8db4876d9d5680eb26707e70b63f1f2	100644	1572
+OTPKit/Sources/OTPKit/Presentation/Sheets/Directions/Components/DirectionLegs/DirectionLegBikeView.swift	מסכים ותצוגה	זהה למקור	26c76b112bdd3723ad8f269eaab1ae12bea78b1c	100644	1579
+OTPKit/Sources/OTPKit/Presentation/Sheets/Directions/Components/DirectionLegs/DirectionLegContainerView.swift	מסכים ותצוגה	זהה למקור	15e3700037120996d1bf7b1f70c25064111acb64	100644	2302
+OTPKit/Sources/OTPKit/Presentation/Sheets/Directions/Components/DirectionLegs/DirectionLegOriginDestinationView.swift	מסכים ותצוגה	זהה למקור	c4848271ebce6d513d1fd77864bc1b653be98f4a	100644	1110
+OTPKit/Sources/OTPKit/Presentation/Sheets/Directions/Components/DirectionLegs/DirectionLegUnknownView.swift	מסכים ותצוגה	זהה למקור	ddfcc11fe6fc8eff6cc87c9cc5a5ac24db43ba7e	100644	963
+OTPKit/Sources/OTPKit/Presentation/Sheets/Directions/Components/DirectionLegs/DirectionLegVehicleView.swift	מסכים ותצוגה	נתיב משותף שהשתנה	89263a2baed8609367a50bee163d1dab8ede031b	100644	4116
+OTPKit/Sources/OTPKit/Presentation/Sheets/Directions/Components/DirectionLegs/DirectionLegView.swift	מסכים ותצוגה	נתיב משותף שהשתנה	501dac964888f830d9b3d0185ee197188586152c	100644	675
+OTPKit/Sources/OTPKit/Presentation/Sheets/Directions/Components/DirectionLegs/DirectionLegWalkView.swift	מסכים ותצוגה	זהה למקור	9bcca0eefce2e9469359ec026d440d1311614bd3	100644	2656
+OTPKit/Sources/OTPKit/Presentation/Sheets/Directions/Components/DirectionLegs/ItineraryLegsView.swift	מסכים ותצוגה	זהה למקור	0ba50448db7f7e7db5f11e64ebf9fa67f235b435	100644	776
+OTPKit/Sources/OTPKit/Presentation/Sheets/Directions/DirectionsSheetView.swift	מסכים ותצוגה	זהה למקור	9b27bdca4a97b044485828082b11d0861032a5d8	100644	11640
+OTPKit/Sources/OTPKit/Presentation/Sheets/Directions/ItineraryDetailsView.swift	מסכים ותצוגה	זהה למקור	5f996f6bc04f48b2b1ddf578dc7d2055f9045b05	100644	3345
+OTPKit/Sources/OTPKit/Presentation/Sheets/Directions/Rail/InTripRailView.swift	מסכים ותצוגה	זהה למקור	6fe8d28a8c905fb4d3e3a3b97891fa1b2b7c035d	100644	10093
+OTPKit/Sources/OTPKit/Presentation/Sheets/Directions/Rail/RailMarkColumn.swift	מסכים ותצוגה	זהה למקור	7bb13f31f07f61d99a229a293a7db96b1c95348e	100644	2863
+OTPKit/Sources/OTPKit/Presentation/Sheets/Directions/Rail/RailRowContentViews.swift	מסכים ותצוגה	זהה למקור	5d7ea5eb0392169e3cc1eab2e8db89b718ec512b	100644	18564
+OTPKit/Sources/OTPKit/Presentation/Sheets/Directions/Rail/RailRowView.swift	מסכים ותצוגה	זהה למקור	9abdd450798ce568ba64860a51353477bb6de172	100644	5182
+OTPKit/Sources/OTPKit/Presentation/Sheets/Directions/Rail/RouteBadge.swift	מסכים ותצוגה	זהה למקור	242ff5a47e3474fe345519fb64f90fa4135dc587	100644	1929
+OTPKit/Sources/OTPKit/Presentation/Sheets/Directions/Rail/TipContentView.swift	מסכים ותצוגה	זהה למקור	ad87e22a33082b682786c2df14c388d71803b297	100644	13967
+OTPKit/Sources/OTPKit/Presentation/Sheets/Directions/Rail/TripHeaderView.swift	מסכים ותצוגה	זהה למקור	ad58c48da6a4e1ed088994d6468a768477d2dcb4	100644	3013
+OTPKit/Sources/OTPKit/Presentation/Sheets/Directions/Rail/TripProgressBarView.swift	מסכים ותצוגה	זהה למקור	97b7ca08f09dd4b94d7077fb6a7c00045d03e93c	100644	2072
+OTPKit/Sources/OTPKit/Presentation/Sheets/Library/Components/CurrentLocationButton.swift	רכיבי ממשק	זהה למקור	586abcc1d1bd554f434a0da129d6b4f17f813632	100644	5006
+OTPKit/Sources/OTPKit/Presentation/Sheets/Library/Components/FavoriteLocationCircle.swift	רכיבי ממשק	זהה למקור	88c393dcb8e8ce53913aed59f9dcc16f3440c93d	100644	1733
+OTPKit/Sources/OTPKit/Presentation/Sheets/Library/Components/FavoritesSectionView.swift	מסכים ותצוגה	זהה למקור	bd7d9ce5bdde42f924fec0484cda5afcdb6b15a8	100644	4412
+OTPKit/Sources/OTPKit/Presentation/Sheets/Library/Components/LocationRowView.swift	מסכים ותצוגה	זהה למקור	465ea5a8acf3bfecc32ff37c015c5f1a479b3026	100644	1764
+OTPKit/Sources/OTPKit/Presentation/Sheets/Library/Components/RecentsSectionView.swift	מסכים ותצוגה	נתיב משותף שהשתנה	098d5966c7f1e7286d2f7562be9c80c805cf3d07	100644	6213
+OTPKit/Sources/OTPKit/Presentation/Sheets/Library/FavouriteLocationsSheet.swift	מסכים ותצוגה	זהה למקור	969d0e81e3b09930b593e6d3415e320a14aa56df	100644	3113
+OTPKit/Sources/OTPKit/Presentation/Sheets/Library/LocationOptionsSheet.swift	מסכים ותצוגה	זהה למקור	267c8d451989d03d3c8f4b92f52efb974709efd7	100644	3733
+OTPKit/Sources/OTPKit/Presentation/Sheets/Library/RecentLocationsSheet.swift	מסכים ותצוגה	זהה למקור	eed4fc77d24b352cdc04794999ae34ca712ae053	100644	3132
+OTPKit/Sources/OTPKit/Presentation/Sheets/Search/Components/SearchBar.swift	רכיבי ממשק	זהה למקור	3377d1a46d2fe372f9b838665785e838f676540a	100644	1749
+OTPKit/Sources/OTPKit/Presentation/Sheets/Search/Components/SearchCompletionRow.swift	רכיבי ממשק	זהה למקור	039bb0a05105c4b1688df7b65bc7c1aa456fd55e	100644	2399
+OTPKit/Sources/OTPKit/Presentation/Sheets/Search/SearchSheetView.swift	מסכים ותצוגה	זהה למקור	17898da971d8d14a093c6f98347cf4d5131a9b79	100644	5759
+OTPKit/Sources/OTPKit/Presentation/Sheets/TripPlanner/Components/ItineraryLegs/ItineraryLegBikeView.swift	מסכים ותצוגה	זהה למקור	957f01a04cc28fd9ce62b56d604d6fc81613f6d3	100644	918
+OTPKit/Sources/OTPKit/Presentation/Sheets/TripPlanner/Components/ItineraryLegs/ItineraryLegUnknownView.swift	מסכים ותצוגה	זהה למקור	b717302c63b221c3c95b6c108d598ebd3b8d84d6	100644	832
+OTPKit/Sources/OTPKit/Presentation/Sheets/TripPlanner/Components/ItineraryLegs/ItineraryLegVehicleView.swift	מסכים ותצוגה	נתיב משותף שהשתנה	630c9edab0d5fe96387ab297d3b40c0f7743a1de	100644	1786
+OTPKit/Sources/OTPKit/Presentation/Sheets/TripPlanner/Components/ItineraryLegs/ItineraryLegWalkView.swift	מסכים ותצוגה	זהה למקור	9390b633e10423763bb1e9275d38a2b6d0bfcd7c	100644	778
+OTPKit/Sources/OTPKit/Presentation/Sheets/TripPlanner/Components/ItineraryPreviewView.swift	מסכים ותצוגה	זהה למקור	d6d0d72e4cbb3ab6c768d9b5ae74d04ecffa334d	100644	3395
+OTPKit/Sources/OTPKit/Presentation/Sheets/TripPlanner/TripPlannerResultsView.swift	מסכים ותצוגה	זהה למקור	6c40e20819ccad49a578f3d05ee60a64d34fe8ff	100644	2885
+OTPKit/Sources/OTPKit/Presentation/TopControls/RouteInputRow.swift	רכיבי ממשק	זהה למקור	45ffc4b60238864ab0aea4316587719f422edaa5	100644	1670
+OTPKit/Sources/OTPKit/Presentation/TopControls/TopControlsOverlay.swift	מסכים ותצוגה	זהה למקור	4d922cc159a318a835750d7a011122c5bd5e1dfb	100644	4123
+OTPKit/Sources/OTPKit/Presentation/TopControls/TripOptionsSummaryView.swift	מסכים ותצוגה	זהה למקור	3cb8a38321b22607c860c12b869d66df86cb1b7f	100644	7409
+OTPKit/Sources/OTPKit/Presentation/TripPlanner.swift	מסכים ותצוגה	זהה למקור	1129b579c624f34440d4689a32224960da2d085b	100644	5950
+OTPKit/Sources/OTPKit/Presentation/TripPlanner/TripPlannerChrome.swift	מסכים ותצוגה	זהה למקור	61e6846d4e220555e39587bb13fcdee98ae72d5a	100644	1513
+OTPKit/Sources/OTPKit/Presentation/TripPlanner/TripPlannerView.swift	מסכים ותצוגה	נתיב משותף שהשתנה	0a9d4b8a229d881c39608b9931476ac498e7d63b	100644	8602
+OTPKit/Sources/OTPKit/Presentation/ViewModel/TripPlannerViewModel+EmptyPlan.swift	מצב ובקרים	זהה למקור	abe4ba886997b53e813442f4c4088c5d1c96a878	100644	1197
+OTPKit/Sources/OTPKit/Presentation/ViewModel/TripPlannerViewModel.swift	מצב ובקרים	נתיב משותף שהשתנה	9019b999307c27816cf20efa534fab3c69b92b8f	100644	17242
+OTPKit/Sources/OTPKit/Resources/ar.lproj/Localizable.strings	משאבים ותרגום	נתיב משותף שהשתנה	989db7bf802436e19b71c845d601ded1d18fef5f	100644	15839
+OTPKit/Sources/OTPKit/Resources/en.lproj/Localizable.strings	משאבים ותרגום	נתיב משותף שהשתנה	6701fb9d7c312b88387b3e5c11a2cce4cb66ba27	100644	12943
+OTPKit/Sources/OTPKit/Resources/es.lproj/Localizable.strings	משאבים ותרגום	נתיב משותף שהשתנה	c9f623b3c8aa2772e4491ce44a80765f35096ff3	100644	13849
+OTPKit/Sources/OTPKit/Resources/fil.lproj/Localizable.strings	משאבים ותרגום	נתיב משותף שהשתנה	f26adb9ae9d88479080cb2ac5ab8551f1485dc74	100644	14164
+OTPKit/Sources/OTPKit/Resources/fr.lproj/Localizable.strings	משאבים ותרגום	נתיב משותף שהשתנה	47a46ac47d1a4c74cc7bdf2801c6b87a480bb05b	100644	14364
+OTPKit/Sources/OTPKit/Resources/he.lproj/Localizable.strings	משאבים ותרגום	ללא התאמה במקור	a00502b28e58469e435dd3d5a8c69a72dd1c8c09	100644	15750
+OTPKit/Sources/OTPKit/Resources/it.lproj/Localizable.strings	משאבים ותרגום	נתיב משותף שהשתנה	4e629784cd6e6ce89e487f6eaf8f8a230136073a	100644	13916
+OTPKit/Sources/OTPKit/Resources/ko.lproj/Localizable.strings	משאבים ותרגום	נתיב משותף שהשתנה	d384ee861ef7be8516f488260b750b8680d41d11	100644	14000
+OTPKit/Sources/OTPKit/Resources/pl.lproj/Localizable.strings	משאבים ותרגום	נתיב משותף שהשתנה	94e2f40818043ec95e100fee18742f1335969510	100644	13855
+OTPKit/Sources/OTPKit/Resources/pt-BR.lproj/Localizable.strings	משאבים ותרגום	נתיב משותף שהשתנה	8e9acf6d7df711c2c899b1a312ab82c2e054e99d	100644	13837
+OTPKit/Sources/OTPKit/Resources/ru.lproj/Localizable.strings	משאבים ותרגום	נתיב משותף שהשתנה	afc1fb2f1b47d5e0ed2d2fc79891fa835a997270	100644	18161
+OTPKit/Sources/OTPKit/Resources/vi.lproj/Localizable.strings	משאבים ותרגום	נתיב משותף שהשתנה	afa203886ef73ea91d10b344828889adf05d7c53	100644	14984
+OTPKit/Sources/OTPKit/Resources/zh-Hans.lproj/Localizable.strings	משאבים ותרגום	נתיב משותף שהשתנה	fca2109d03bcec53483a3ceaaf91112c7c11dfaf	100644	12684
+OTPKit/Sources/OTPKit/Resources/zh-Hant.lproj/Localizable.strings	משאבים ותרגום	נתיב משותף שהשתנה	a9a290cb46f720f181e34c3dcdadceada500994f	100644	12740
+OTPKit/Tests/.swiftlint.yml	בדיקות	זהה למקור	eee4ae7319a8f9ef72067651a4de2e48e70a5172	100644	135
+OTPKit/Tests/Fixtures/graphql_plan_rental.json	בדיקות	זהה למקור	e86457381adebc13f88ccd209174ae347a2ffe50	100644	3739
+OTPKit/Tests/Fixtures/graphql_plan_routing_error.json	בדיקות	זהה למקור	7302adafdc0fc294790c6cf892da482caeb3341d	100644	557
+OTPKit/Tests/Fixtures/graphql_plan_success.json	בדיקות	זהה למקור	59ee54ef5d49c2d07a4de194f4ec7ccef7512848	100644	21553
+OTPKit/Tests/Fixtures/graphql_rentals_mixed.json	בדיקות	זהה למקור	ab8e8edc89bb472caaffe5a014ef917884a46a5b	100644	3084
+OTPKit/Tests/Fixtures/graphql_rentals_partial_error.json	בדיקות	זהה למקור	945f3ac78d02c1b3b63729f4489f3215c6a79589	100644	792
+OTPKit/Tests/Fixtures/otp_response_empty.json	בדיקות	זהה למקור	a41d73865be97d92d91ec0825dcf99be812a4525	100644	601
+OTPKit/Tests/Fixtures/otp_response_error.json	בדיקות	זהה למקור	ec4ec4d2f284191b86b73ee7b546b702fa88f127	100644	415
+OTPKit/Tests/Fixtures/otp_response_success.json	בדיקות	זהה למקור	3d6fa9cc37f63467ac849b14c11c7200e750cae2	100644	4129
+OTPKit/Tests/Fixtures/otp_response_unknown_error.json	בדיקות	זהה למקור	c61f26f8ab3a0a760cb8b92f6fe3b66f26b65abf	100644	419
+OTPKit/Tests/Fixtures/plan_basic_case.json	בדיקות	זהה למקור	8d5d38ad9dfb6f920156c32bb54fe1e1fe402bdc	100644	16139
+OTPKit/Tests/Fixtures/plan_full_response.json	בדיקות	זהה למקור	dc1e57801632db0309bcdc6505512adf896f68b8	100644	98326
+OTPKit/Tests/GraphQLAPIServiceTests.swift	בדיקות	נתיב משותף שהשתנה	c5fb482f3fe29010c1c0f4a4181b94ee45373e11	100644	24675
+OTPKit/Tests/Helpers/Fixtures.swift	בדיקות	זהה למקור	d8dba1c44ed879f2216c19c3ac4288e0b131b8f5	100644	2509
+OTPKit/Tests/Helpers/MockDataLoader.swift	בדיקות	זהה למקור	f024f78f499123361597666060c9a40f948a291b	100644	5022
+OTPKit/Tests/Helpers/MockMapProvider.swift	בדיקות	זהה למקור	2fa9e870ec2bd915668678bf9b7b1668ca6f69d0	100644	5275
+OTPKit/Tests/Helpers/OTPTestCase.swift	בדיקות	זהה למקור	a81527bcd1e572b8760306ff883b6583f59e1a3e	100644	1622
+OTPKit/Tests/Helpers/TestFixtures.swift	בדיקות	זהה למקור	6dd03ce300f05e21ac11f481ebdf55b80d823ffc	100644	4717
+OTPKit/Tests/Helpers/TestHelpers.swift	בדיקות	זהה למקור	f354a0e9330beefe66257ad419194384fd796a39	100644	2651
+OTPKit/Tests/ItineraryTests.swift	בדיקות	זהה למקור	95d6a64f1db45e2f4712f75a8a49d7f416e3eacc	100644	23220
+OTPKit/Tests/LocalizationTests.swift	בדיקות	זהה למקור	164bf50e7af1147a60043e3ad84d9f2939af2891	100644	13877
+OTPKit/Tests/ModelEnumsTests.swift	בדיקות	זהה למקור	e5307405454922e97ea3908d4706b2265ad65404	100644	7175
+OTPKit/Tests/OTPKitTestsSetup.swift	בדיקות	זהה למקור	7dd033e6540b2d2a1c12e315ebce4a29ca83fc16	100644	338
+OTPKit/Tests/RestAPIServiceComprehensiveTests.swift	בדיקות	נתיב משותף שהשתנה	456ed2a782e7847299167d0db28e63a9c81e9386	100644	19620
+OTPKit/Tests/RestAPIServiceTests.swift	בדיקות	זהה למקור	b21d7c8c745aa556bf9ba21366b0e9bd79e704c4	100644	5110
+OTPKit/Tests/SmokeTest.swift	בדיקות	זהה למקור	02f02d242715a31dcbfe528b2c3099f2870ca2c2	100644	1291
+OTPKit/Tests/TripPlanRequestTests.swift	בדיקות	זהה למקור	aed7b2ec7c802326b21dfab9c504cd0ecfb77598	100644	21670
+OTPKit/Tests/TripPlannerChromeTests.swift	בדיקות	נתיב משותף שהשתנה	e3f9214bb4fd32cb7f28934aedae016397a8f78c	100644	6946
+OTPKit/Tests/TripPlannerViewModelTests.swift	בדיקות	נתיב משותף שהשתנה	969ecebfc540d8182c5212edba70b3e576397bd9	100644	31561
+OTPKit/Tests/TripProgressTests.swift	בדיקות	נתיב משותף שהשתנה	146305aa037fd975f65e23bff46ce592ec450aaf	100644	19189
+OTPKit/Tests/VehicleRentalSourceTests.swift	בדיקות	זהה למקור	e2c82b8d9e1c88db7974515874835d473b063226	100644	19523
+OTPKit/Tests/VehicleRentalTests.swift	בדיקות	זהה למקור	7d0d9f542ba50a1ea433742304c13f8e294313bf	100644	6864
+Package.resolved	בנייה וכלים	זהה למקור	32874e2d621f1db7e26f13caa93b47f701c7cd6c	100644	666
+Package.swift	בנייה וכלים	זהה למקור	99fa13a620069c4e9ae5bfef942d5428ee52bc83	100644	1328
+README.markdown	אחר	זהה למקור	73b29b37ab1641092f7d783bc59b8dcb0c6ee71a	100644	9775
+docs/superpowers/specs/2026-07-28-graphql-api-service-design.md	תיעוד וראיות	זהה למקור	ed9b36d926cb703528b833148421e0cae423c7fb	100644	6211

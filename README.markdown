@@ -213,3 +213,6 @@ OTPKit began as a **Google Summer of Code** project and continues to grow with e
 ## License
 
 Licensed under the Apache License, Version 2.0. See [LICENSE](LICENSE) for details.
+
+
+[מפת הקוד · Project code atlas](CODE_ATLAS.md)
