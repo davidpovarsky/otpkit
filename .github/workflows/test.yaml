@@ -13,10 +13,13 @@ on:
 
 jobs:
   lint:
-    runs-on: macos-latest
+    runs-on: macos-15
+    timeout-minutes: 15
 
     steps:
     - uses: actions/checkout@v4
+      with:
+        ref: ${{ github.event.pull_request.head.sha || github.sha }}
 
     - name: Install SwiftLint
       run: brew install swiftlint
@@ -25,13 +28,17 @@ jobs:
       run: swiftlint --strict
 
   build:
-    runs-on: macos-latest
+    runs-on: macos-15
+    timeout-minutes: 35
     needs: lint
 
     steps:
     - uses: actions/checkout@v4
+      with:
+        ref: ${{ github.event.pull_request.head.sha || github.sha }}
 
-    - uses: actions/cache@v4
+    # Reuse an existing cache without creating additional stored cache data.
+    - uses: actions/cache/restore@v4
       with:
         path: .build
         key: ${{ runner.os }}-spm-${{ hashFiles('**/Package.resolved') }}
@@ -39,7 +46,7 @@ jobs:
           ${{ runner.os }}-spm-
 
     - name: Switch Xcode
-      run: sudo xcode-select -switch /Applications/Xcode_26.2.app
+      run: sudo xcode-select -switch /Applications/Xcode_26.3.app
 
     - name: List Available Simulators
       run: |
@@ -59,10 +66,24 @@ jobs:
         -destination 'platform=iOS Simulator,name=iPhone 17 Pro'
         -resultBundlePath OTPKitTests.xcresult
 
-    # Upload results
+    # Preserve machine-readable evidence in the job log without artifact storage.
+    - name: Record exact source and test results
+      if: always()
+      run: |
+        git rev-parse HEAD
+        xcodebuild -version
+        if [ -d OTPKitTests.xcresult ]; then
+          xcrun xcresulttool get test-results summary --path OTPKitTests.xcresult
+          xcrun xcresulttool get test-results tests --path OTPKitTests.xcresult
+        else
+          echo 'No xcresult bundle was produced; no test PASS is implied.'
+        fi
+
+    # Publish annotations; the raw evidence above remains in the job log.
     - uses: kishikawakatsumi/xcresulttool@v1.7.0
       continue-on-error: true
       with:
+        upload-bundles: never
         show-passed-tests: false    # Avoid truncation of annotations by GitHub by omitting succeeding tests.
         path: |
           OTPKitTests.xcresult

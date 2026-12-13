@@ -324,3 +324,13 @@
 "rail.ride_bike_to_fmt" = "اركب إلى %@";
 "rail.drop_off_bike" = "أعد الدراجة";
 "rail.ride_distance_duration_fmt" = "%1$@، حوالي %2$@";
+
+/* Provider-supplied prices; the passenger category comes from the provider. */
+"fares.ticket_prices" = "أسعار التذاكر";
+"fares.passenger_profile" = "فئة الراكب";
+
+/* Provider-supplied service updates */
+"service_updates.title" = "تحديثات الخدمة";
+"service_updates.unavailable" = "معلومات تحديثات الخدمة غير متاحة.";
+"service_updates.partial" = "بعض معلومات تحديثات الخدمة غير متاحة.";
+"service_updates.in_effect" = "ساري من %@ إلى %@";

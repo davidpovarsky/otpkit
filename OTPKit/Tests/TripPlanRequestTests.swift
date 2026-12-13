@@ -6,11 +6,33 @@
 //
 
 import Testing
+import Foundation
 import CoreLocation
 @testable import OTPKit
 
 @Suite("TripPlanRequest Tests")
 struct TripPlanRequestTests {
+
+    @Test("Trip requests cross task boundaries without losing values")
+    @MainActor
+    func requestCrossesTaskBoundary() async throws {
+        let request = TripPlanRequest(
+            origin: CLLocationCoordinate2D(latitude: 31.78, longitude: 35.21),
+            destination: CLLocationCoordinate2D(latitude: 32.08, longitude: 34.78),
+            date: Date(timeIntervalSince1970: 1_797_200_000),
+            time: Date(timeIntervalSince1970: 1_797_200_123),
+            transportModes: [.transit, .walk],
+            maxWalkDistance: 800,
+            wheelchairAccessible: true,
+            arriveBy: true,
+            viaPoint: CLLocationCoordinate2D(latitude: 31.9, longitude: 35.0)
+        )
+        let encoded = try await Task.detached { @Sendable in
+            try JSONEncoder().encode(request)
+        }.value
+        let decoded = try JSONDecoder().decode(TripPlanRequest.self, from: encoded)
+        #expect(decoded == request)
+    }
 
     // MARK: - Initialization Tests
 

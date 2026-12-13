@@ -92,6 +92,7 @@ struct TopControlsOverlay: View {
                 .frame(minHeight: 44)
             }
             .buttonStyle(.bordered)
+            .accessibilityIdentifier("otp.trip_planner.options")
 
             Button(action: tripPlannerVM.planTrip) {
                 HStack(spacing: 8) {
@@ -110,6 +111,7 @@ struct TopControlsOverlay: View {
             }
             .buttonStyle(.borderedProminent)
             .disabled(!tripPlannerVM.canPlanTrip)
+            .accessibilityIdentifier("otp.trip_planner.find_routes")
         }
     }
 }

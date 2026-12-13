@@ -324,3 +324,13 @@
 "rail.ride_bike_to_fmt" = "Roulez jusqu'à %@";
 "rail.drop_off_bike" = "Déposez le vélo";
 "rail.ride_distance_duration_fmt" = "%1$@, environ %2$@";
+
+/* Provider-supplied prices; the passenger category comes from the provider. */
+"fares.ticket_prices" = "Prix des titres de transport";
+"fares.passenger_profile" = "Profil du voyageur";
+
+/* Provider-supplied service updates */
+"service_updates.title" = "Actualités du service";
+"service_updates.unavailable" = "Les informations sur le service sont indisponibles.";
+"service_updates.partial" = "Certaines informations sur le service sont indisponibles.";
+"service_updates.in_effect" = "En vigueur du %@ au %@";

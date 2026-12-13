@@ -24,18 +24,25 @@ public struct OTPConfiguration {
     /// Search results will be strictly limited to this region.
     public let searchRegion: MKCoordinateRegion
 
+    /// Optional provider-owned route preference sections inside advanced options.
+    /// Departure time and accessibility remain supplied by OTPKit. When nil,
+    /// OTPKit shows its standard route optimization and walking-distance controls.
+    public let routeOptionsContent: (@MainActor () -> AnyView)?
+
     public init(
         otpServerURL: URL,
         // An explicit list, not `allCases`: new framework modes (like .bikeRental, which
         // needs backend rental support) must be opted into by hosts, never inherited.
         enabledTransportModes: [TransportMode] = [.transit, .walk, .bike, .car],
         themeConfiguration: OTPThemeConfiguration = OTPThemeConfiguration(),
-        searchRegion: MKCoordinateRegion
+        searchRegion: MKCoordinateRegion,
+        routeOptionsContent: (@MainActor () -> AnyView)? = nil
     ) {
         self.otpServerURL = otpServerURL
         self.enabledTransportModes = enabledTransportModes
         self.themeConfiguration = themeConfiguration
         self.searchRegion = searchRegion
+        self.routeOptionsContent = routeOptionsContent
     }
 }
 
