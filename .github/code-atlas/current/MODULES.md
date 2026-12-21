@@ -1,19 +1,19 @@
-# otpkit · מפת תיקיות מימוש חיה (main)
+# otpkit · מפת תיקיות מימוש חיה (upstream-sync/otpkit-20261222)
 
-[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `main` · גרסה `0385c88cdc` · סונכרן `2026-12-21`
+[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `upstream-sync/otpkit-20261222` · גרסה `a76b9a5543` · סונכרן `2026-12-21`
 
 | תיקייה | קובצי קוד | תחומים | דוגמה |
 |---|---:|---|---|
 | `OTPKit/Sources/OTPKit/Core/Models/OTP` | 29 | מודלים וחוזים | `OTPKit/Sources/OTPKit/Core/Models/OTP/ErrorResponse.swift` |
-| `OTPKit/Tests` | 23 | בדיקות | `OTPKit/Tests/AdvancedOptionsSheetTests.swift` |
+| `OTPKit/Tests` | 25 | בדיקות | `OTPKit/Tests/AdvancedOptionsSheetTests.swift` |
 | `OTPKit/Sources/OTPKit/Network` | 9 | מימוש · שירותים וליבה | `OTPKit/Sources/OTPKit/Network/APIService.swift` |
+| `OTPKit/Sources/OTPKit/Presentation/Sheets/Directions/Rail` | 9 | מסכים וממשק | `OTPKit/Sources/OTPKit/Presentation/Sheets/Directions/Rail/GetOffAlertButton.swift` |
 | `OTPKit/Sources/OTPKit/Core/Map` | 8 | מימוש · מסכים וממשק · שירותים וליבה | `OTPKit/Sources/OTPKit/Core/Map/IntermediateStopAnnotationView.swift` |
 | `OTPKit/Sources/OTPKit/Presentation/Sheets/Directions/Components/DirectionLegs` | 8 | מסכים וממשק | `OTPKit/Sources/OTPKit/Presentation/Sheets/Directions/Components/DirectionLegs/DirectionLegBikeView.swift` |
-| `OTPKit/Sources/OTPKit/Presentation/Sheets/Directions/Rail` | 8 | מסכים וממשק | `OTPKit/Sources/OTPKit/Presentation/Sheets/Directions/Rail/InTripRailView.swift` |
 | `OTPKit/Sources/OTPKit/Core/Extensions` | 6 | מימוש | `OTPKit/Sources/OTPKit/Core/Extensions/ColorExtension.swift` |
 | `OTPKit/Tests/Helpers` | 6 | בדיקות | `OTPKit/Tests/Helpers/Fixtures.swift` |
+| `Demo/OTPKitDemo` | 5 | מימוש · מסכים וממשק · שירותים וליבה | `Demo/OTPKitDemo/AppDelegate.swift` |
 | `OTPKit/Sources/OTPKit/Presentation/Sheets/Library/Components` | 5 | מסכים וממשק | `OTPKit/Sources/OTPKit/Presentation/Sheets/Library/Components/CurrentLocationButton.swift` |
-| `Demo/OTPKitDemo` | 4 | מימוש · מסכים וממשק | `Demo/OTPKitDemo/AppDelegate.swift` |
 | `OTPKit/Sources/OTPKit/Presentation/Sheets/Directions` | 4 | מסכים וממשק | `OTPKit/Sources/OTPKit/Presentation/Sheets/Directions/DirectionsSheetView.swift` |
 | `OTPKit/Sources/OTPKit/Presentation/Sheets/TripPlanner/Components/ItineraryLegs` | 4 | מסכים וממשק | `OTPKit/Sources/OTPKit/Presentation/Sheets/TripPlanner/Components/ItineraryLegs/ItineraryLegBikeView.swift` |
 | `OTPKit/Sources/OTPKit/Core` | 3 | מימוש | `OTPKit/Sources/OTPKit/Core/Enums.swift` |
@@ -32,6 +32,7 @@
 | `.` | 1 | בנייה וכלים | `Package.swift` |
 | `Demo/OTPKitDemo/models` | 1 | מודלים וחוזים | `Demo/OTPKitDemo/models/OTPRegionInfo.swift` |
 | `OTPKit/Sources/OTPKit` | 1 | מימוש | `OTPKit/Sources/OTPKit/OTPKit.swift` |
+| `OTPKit/Sources/OTPKit/Core/Alerts` | 1 | שירותים וליבה | `OTPKit/Sources/OTPKit/Core/Alerts/GetOffAlertProvider.swift` |
 | `OTPKit/Sources/OTPKit/Core/Helper/Haptic` | 1 | שירותים וליבה | `OTPKit/Sources/OTPKit/Core/Helper/Haptic/HapticManager.swift` |
 | `OTPKit/Sources/OTPKit/Core/Models/Helpers` | 1 | מודלים וחוזים | `OTPKit/Sources/OTPKit/Core/Models/Helpers/DebugDescriptionBuilder.swift` |
 | `OTPKit/Sources/OTPKit/Core/Models/Polyline` | 1 | מודלים וחוזים | `OTPKit/Sources/OTPKit/Core/Models/Polyline/Polyline.swift` |

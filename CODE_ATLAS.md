@@ -1,14 +1,14 @@
 # OTPKit · תכנון מסלול
 
 <!-- code-atlas-live-sync-20261221 -->
-## קטלוג חי לענף הנוכחי (`main`)
+## קטלוג חי לענף הנוכחי (`upstream-sync/otpkit-20261222`)
 
-- **מאגר:** `davidpovarsky/otpkit` · **ענף:** `main` · **בסיס מסונכרן:** `0385c88cdc5a` · **תאריך סנכרון:** `2026-12-21`
-- **סה״כ נתיבים במעקב (אחרי ניקיון):** `216` · **תיקיות קוד:** `41`
+- **מאגר:** `davidpovarsky/otpkit` · **ענף:** `upstream-sync/otpkit-20261222` · **בסיס מסונכרן:** `a76b9a5543f3` · **תאריך סנכרון:** `2026-12-21`
+- **סה״כ נתיבים במעקב (אחרי ניקיון):** `222` · **תיקיות קוד:** `42`
 - **קבצי הקטלוג החי:** [תיקיות מימוש](.github/code-atlas/current/MODULES.md) · [עץ מלא](.github/code-atlas/current/TREE.txt) · [מפתח נתיבים](.github/code-atlas/current/paths.tsv) · [הצהרות קוד](.github/code-atlas/current/symbols.tsv)
 - **כללי נקיות וראיות:** [`EVIDENCE_ARCHIVE.md`](EVIDENCE_ARCHIVE.md) · [`.github/workflows/evidence-hygiene-guard.yml`](.github/workflows/evidence-hygiene-guard.yml)
 
-### עץ ברמה העליונה (main)
+### עץ ברמה העליונה (upstream-sync/otpkit-20261222)
 
 ```text
   .github/  (2)
@@ -19,29 +19,30 @@
   AGENTS.md
   CLAUDE.md
   CODE_ATLAS.md
-  Demo/  (17)
+  Demo/  (18)
   EVIDENCE_ARCHIVE.md
   LICENSE
-  OTPKit/  (182)
+  OTPKit/  (186)
   OTPKit.xctestplan
   Package.resolved
   Package.swift
   README.markdown
+  UPSTREAM_FORK.md
   docs/  (1)
 ```
 
-### התפלגות נתיבים (main)
+### התפלגות נתיבים (upstream-sync/otpkit-20261222)
 
 | סוג משוער | כמות | דוגמאות |
 |---|---:|---|
-| מסכים וממשק | 53 | `Demo/OTPKitDemo/OTPDemoViewController.swift` · `Demo/OTPKitDemo/OnboardingViewController.swift` |
-| בדיקות | 42 | `OTPKit/Tests/.swiftlint.yml` · `OTPKit/Tests/AdvancedOptionsSheetTests.swift` |
+| מסכים וממשק | 54 | `Demo/OTPKitDemo/OTPDemoViewController.swift` · `Demo/OTPKitDemo/OnboardingViewController.swift` |
+| בדיקות | 44 | `OTPKit/Tests/.swiftlint.yml` · `OTPKit/Tests/AdvancedOptionsSheetTests.swift` |
 | מודלים וחוזים | 36 | `Demo/OTPKitDemo/models/OTPRegionInfo.swift` · `OTPKit/Sources/OTPKit/Core/Models/Helpers/DebugDescriptionBuilder.swift` |
 | מימוש | 31 | `Demo/OTPKitDemo/AppDelegate.swift` · `Demo/OTPKitDemo/SceneDelegate.swift` |
 | משאבים ונכסים | 27 | `.gitignore` · `.swiftpm/xcode/package.xcworkspace/contents.xcworkspacedata` |
+| שירותים וליבה | 12 | `Demo/OTPKitDemo/DemoGetOffAlertProvider.swift` · `OTPKit/Sources/OTPKit/Core/Alerts/GetOffAlertProvider.swift` |
 | בנייה וכלים | 11 | `.github/workflows/evidence-hygiene-guard.yml` · `.github/workflows/test.yaml` |
-| שירותים וליבה | 10 | `OTPKit/Sources/OTPKit/Core/Helper/Haptic/HapticManager.swift` · `OTPKit/Sources/OTPKit/Core/Helper/Location/LocationManager.swift` |
-| תיעוד | 6 | `AGENTS.md` · `CLAUDE.md` |
+| תיעוד | 7 | `AGENTS.md` · `CLAUDE.md` |
 <!-- /code-atlas-live-sync-20261221 -->
 
 [תיקיות מימוש](.github/code-atlas/MODULES.md) · [עץ מלא](.github/code-atlas/TREE.txt) · [מפתח נתיבים](.github/code-atlas/paths.tsv) · [הצהרות נבחרות](.github/code-atlas/symbols.tsv)

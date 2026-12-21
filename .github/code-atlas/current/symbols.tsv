@@ -1,5 +1,9 @@
 path	line	symbol
 Demo/OTPKitDemo/AppDelegate.swift	11	AppDelegate
+Demo/OTPKitDemo/DemoGetOffAlertProvider.swift	26	DemoGetOffAlertProvider
+Demo/OTPKitDemo/DemoGetOffAlertProvider.swift	29	getOffAlertState
+Demo/OTPKitDemo/DemoGetOffAlertProvider.swift	34	toggleGetOffAlert
+Demo/OTPKitDemo/DemoGetOffAlertProvider.swift	42	removeAll
 Demo/OTPKitDemo/OTPDemoViewController.swift	25	OTPDemoViewController
 Demo/OTPKitDemo/OnboardingViewController.swift	12	OnboardingViewController
 Demo/OTPKitDemo/OnboardingViewController.swift	128	OnboardingViewController
@@ -13,6 +17,11 @@ Demo/OTPKitDemo/models/OTPRegionInfo.swift	11	OTPRegionInfo
 Demo/OTPKitDemo/models/OTPRegionInfo.swift	13	APIType
 Demo/OTPKitDemo/models/OTPRegionInfo.swift	27	CodingKeys
 Demo/OTPKitDemo/models/OTPRegionInfo.swift	54	encode
+OTPKit/Sources/OTPKit/Core/Alerts/GetOffAlertProvider.swift	21	GetOffAlertState
+OTPKit/Sources/OTPKit/Core/Alerts/GetOffAlertProvider.swift	34	GetOffAlertProvider
+OTPKit/Sources/OTPKit/Core/Alerts/GetOffAlertProvider.swift	38	getOffAlertState
+OTPKit/Sources/OTPKit/Core/Alerts/GetOffAlertProvider.swift	42	toggleGetOffAlert
+OTPKit/Sources/OTPKit/Core/Alerts/GetOffAlertProvider.swift	49	EnvironmentValues
 OTPKit/Sources/OTPKit/Core/Enums.swift	8	LocationMode
 OTPKit/Sources/OTPKit/Core/Enums.swift	13	Sheet
 OTPKit/Sources/OTPKit/Core/Extensions/ColorExtension.swift	19	Color
@@ -158,6 +167,8 @@ OTPKit/Sources/OTPKit/Core/TripProgress/TripProgress.swift	315	waitAfterLeg
 OTPKit/Sources/OTPKit/Core/Types/OTPKitError.swift	11	OTPKitError
 OTPKit/Sources/OTPKit/Core/Types/OTPKitError.swift	31	OTPKitError
 OTPKit/Sources/OTPKit/Core/Utilities/Formatters.swift	11	Formatters
+OTPKit/Sources/OTPKit/Core/Utilities/Formatters.swift	48	formatTimeDuration
+OTPKit/Sources/OTPKit/Core/Utilities/Formatters.swift	100	formatDistance
 OTPKit/Sources/OTPKit/Core/Utilities/Localization.swift	12	Localization
 OTPKit/Sources/OTPKit/Core/Utilities/Localization.swift	39	OTPLoc
 OTPKit/Sources/OTPKit/Network/APIService.swift	12	APIService
@@ -226,6 +237,8 @@ OTPKit/Sources/OTPKit/Presentation/Sheets/Directions/DirectionsSheetView.swift	1
 OTPKit/Sources/OTPKit/Presentation/Sheets/Directions/FareQuotesView.swift	19	FareQuotesView
 OTPKit/Sources/OTPKit/Presentation/Sheets/Directions/ItineraryDetailsView.swift	11	ItineraryDetailsView
 OTPKit/Sources/OTPKit/Presentation/Sheets/Directions/ItineraryServiceAlertsView.swift	19	ItineraryServiceAlertsView
+OTPKit/Sources/OTPKit/Presentation/Sheets/Directions/Rail/GetOffAlertButton.swift	22	GetOffAlertButton
+OTPKit/Sources/OTPKit/Presentation/Sheets/Directions/Rail/GetOffAlertButton.swift	50	GetOffAlertControl
 OTPKit/Sources/OTPKit/Presentation/Sheets/Directions/Rail/InTripRailView.swift	16	InTripRailView
 OTPKit/Sources/OTPKit/Presentation/Sheets/Directions/Rail/InTripRailView.swift	255	body
 OTPKit/Sources/OTPKit/Presentation/Sheets/Directions/Rail/RailMarkColumn.swift	12	RailMark
@@ -236,7 +249,7 @@ OTPKit/Sources/OTPKit/Presentation/Sheets/Directions/Rail/RailRowContentViews.sw
 OTPKit/Sources/OTPKit/Presentation/Sheets/Directions/Rail/RailRowContentViews.swift	154	BoardRowContent
 OTPKit/Sources/OTPKit/Presentation/Sheets/Directions/Rail/RailRowContentViews.swift	287	RideRowContent
 OTPKit/Sources/OTPKit/Presentation/Sheets/Directions/Rail/RailRowContentViews.swift	343	GetOffRowContent
-OTPKit/Sources/OTPKit/Presentation/Sheets/Directions/Rail/RailRowContentViews.swift	376	PickUpVehicleRowContent
+OTPKit/Sources/OTPKit/Presentation/Sheets/Directions/Rail/RailRowContentViews.swift	378	PickUpVehicleRowContent
 OTPKit/Sources/OTPKit/Presentation/Sheets/Directions/Rail/RailRowView.swift	12	RailGutterDetail
 OTPKit/Sources/OTPKit/Presentation/Sheets/Directions/Rail/RailRowView.swift	25	RailRowView
 OTPKit/Sources/OTPKit/Presentation/Sheets/Directions/Rail/RailRowView.swift	119	NowCard
@@ -270,8 +283,8 @@ OTPKit/Sources/OTPKit/Presentation/TopControls/RouteInputRow.swift	11	RouteInput
 OTPKit/Sources/OTPKit/Presentation/TopControls/TopControlsOverlay.swift	12	TopControlsOverlay
 OTPKit/Sources/OTPKit/Presentation/TopControls/TripOptionsSummaryView.swift	12	TripOptionsSummaryView
 OTPKit/Sources/OTPKit/Presentation/TripPlanner.swift	17	TripPlanner
-OTPKit/Sources/OTPKit/Presentation/TripPlanner.swift	89	createTripPlannerView
-OTPKit/Sources/OTPKit/Presentation/TripPlanner.swift	140	reset
+OTPKit/Sources/OTPKit/Presentation/TripPlanner.swift	97	createTripPlannerView
+OTPKit/Sources/OTPKit/Presentation/TripPlanner.swift	149	reset
 OTPKit/Sources/OTPKit/Presentation/TripPlanner/TripPlannerChrome.swift	9	TripPlannerChrome
 OTPKit/Sources/OTPKit/Presentation/TripPlanner/TripPlannerView.swift	15	TripPlannerView
 OTPKit/Sources/OTPKit/Presentation/TripPlanner/TripPlannerView.swift	175	sheetView
