@@ -11,19 +11,47 @@ import SwiftUI
 class Formatters {
     private static let shared = Formatters()
 
+    /// Resolves the active locale on demand. When `nil`, `Formatters.shared` uses
+    /// `.autoupdatingCurrent` for formatters that retain it (`DateFormatter`,
+    /// `DateComponentsFormatter`) and rebuilds the cached `MeasurementFormatter`s
+    /// whenever `Locale.current` changes — `MeasurementFormatter` snapshots
+    /// `.autoupdatingCurrent` to a fixed locale on assignment rather than tracking
+    /// runtime locale changes. Tests can inject a fixed `Locale` or mutable provider
+    /// without touching shared state.
+    private let localeProvider: (() -> Locale)?
+
+    init(locale: Locale? = nil) {
+        self.localeProvider = locale.map { fixed in { fixed } }
+    }
+
+    init(localeProvider: @escaping () -> Locale) {
+        self.localeProvider = localeProvider
+    }
+
     // MARK: - Duration Formatting
 
     private lazy var durationFormatter: DateComponentsFormatter = {
         let formatter = DateComponentsFormatter()
+        if let localeProvider {
+            var calendar = Calendar(identifier: .gregorian)
+            calendar.locale = localeProvider()
+            formatter.calendar = calendar
+        } else {
+            formatter.calendar = .autoupdatingCurrent
+        }
         formatter.allowedUnits = [.hour, .minute]
         formatter.unitsStyle = .abbreviated
         formatter.zeroFormattingBehavior = .dropAll
         return formatter
     }()
 
-    static func formatTimeDuration(_ duration: Int) -> String {
+    func formatTimeDuration(_ duration: Int) -> String {
         let components = DateComponents(second: duration)
-        return shared.durationFormatter.string(from: components) ?? "?"
+        return durationFormatter.string(from: components) ?? "?"
+    }
+
+    static func formatTimeDuration(_ duration: Int) -> String {
+        shared.formatTimeDuration(duration)
     }
 
     /// Formats a countdown for display, never showing less than one minute —
@@ -34,58 +62,74 @@ class Formatters {
 
     // MARK: - Distance Formatting
 
-    private lazy var feetFormatter: MeasurementFormatter = {
+    private var cachedDistanceLocale: Locale?
+    private var cachedFeetFormatter: MeasurementFormatter?
+    private var cachedMilesFormatter: MeasurementFormatter?
+
+    private func makeMeasurementFormatter(locale: Locale, maximumFractionDigits: Int) -> MeasurementFormatter {
         let formatter = MeasurementFormatter()
+        formatter.locale = locale
         formatter.unitStyle = .medium
         formatter.unitOptions = .providedUnit
 
         let numberFormatter = NumberFormatter()
-        numberFormatter.maximumFractionDigits = 0
+        numberFormatter.locale = locale
+        numberFormatter.maximumFractionDigits = maximumFractionDigits
         formatter.numberFormatter = numberFormatter
 
         return formatter
-    }()
+    }
 
-    private lazy var milesFormatter: MeasurementFormatter = {
-        let formatter = MeasurementFormatter()
-        formatter.unitStyle = .medium
-        formatter.unitOptions = .providedUnit
+    private func distanceFormatters(for locale: Locale) -> (feet: MeasurementFormatter, miles: MeasurementFormatter) {
+        if cachedDistanceLocale == locale,
+           let feet = cachedFeetFormatter,
+           let miles = cachedMilesFormatter {
+            return (feet, miles)
+        }
 
-        let numberFormatter = NumberFormatter()
-        numberFormatter.maximumFractionDigits = 1
-        formatter.numberFormatter = numberFormatter
+        // Rebuild rather than mutating `formatter.locale` in place, which resets
+        // `MeasurementFormatter.numberFormatter` back to default fraction digits on iOS.
+        let feet = makeMeasurementFormatter(locale: locale, maximumFractionDigits: 0)
+        let miles = makeMeasurementFormatter(locale: locale, maximumFractionDigits: 1)
+        cachedDistanceLocale = locale
+        cachedFeetFormatter = feet
+        cachedMilesFormatter = miles
+        return (feet, miles)
+    }
 
-        return formatter
-    }()
-
-    static func formatDistance(_ distance: Int) -> String {
-        let locale = Locale.current
+    func formatDistance(_ distance: Int) -> String {
+        let activeLocale = localeProvider?() ?? .current
+        let formatters = distanceFormatters(for: activeLocale)
         let meters = Double(distance)
 
         // Check if locale uses imperial (US, UK, etc.)
-        if locale.measurementSystem == .us {
+        if activeLocale.measurementSystem == .us || activeLocale.measurementSystem == .uk {
             let feet = meters * 3.28084
 
             // Use feet for distances under 0.1 miles (~528 feet)
             if feet < 528.0 {
                 let measurement = Measurement(value: feet, unit: UnitLength.feet)
-                return shared.feetFormatter.string(from: measurement)
+                return formatters.feet.string(from: measurement)
             } else {
                 let miles = meters * 0.000621371
                 let measurement = Measurement(value: miles, unit: UnitLength.miles)
-                return shared.milesFormatter.string(from: measurement)
+                return formatters.miles.string(from: measurement)
             }
         }
 
         // Metric: use meters or kilometers
         if meters < 1000 {
             let measurement = Measurement(value: meters, unit: UnitLength.meters)
-            return shared.feetFormatter.string(from: measurement)  // No decimals
+            return formatters.feet.string(from: measurement)  // No decimals
         } else {
             let km = meters / 1000
             let measurement = Measurement(value: km, unit: UnitLength.kilometers)
-            return shared.milesFormatter.string(from: measurement)  // 1 decimal
+            return formatters.miles.string(from: measurement)  // 1 decimal
         }
+    }
+
+    static func formatDistance(_ distance: Int) -> String {
+        shared.formatDistance(distance)
     }
 
     // MARK: - Time Formatting

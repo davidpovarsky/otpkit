@@ -476,6 +476,10 @@
 
 "rail.get_off_at_fmt" = "רד בתחנת %@";
 
+"rail.get_off_alert_set" = "התראה כשמתקרבים";
+
+"rail.get_off_alert_cancel" = "ביטול ההתראה";
+
 "rail.wait_for_fmt" = "המתן %1$@ עבור %2$@";
 
 "rail.wait_same_stop_fmt" = "המתן %1$@ · %2$@ יוצא מאותה התחנה";
