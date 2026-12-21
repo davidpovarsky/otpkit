@@ -2,7 +2,7 @@ name: OTPKitTests
 
 on:
   push:
-    branches: [ main ]
+    branches: [ main, 'upstream-sync/**' ]
   pull_request:
     branches: [ main ]
 
