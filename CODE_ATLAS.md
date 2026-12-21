@@ -1,5 +1,49 @@
 # OTPKit · תכנון מסלול
 
+<!-- code-atlas-live-sync-20261221 -->
+## קטלוג חי לענף הנוכחי (`main`)
+
+- **מאגר:** `davidpovarsky/otpkit` · **ענף:** `main` · **בסיס מסונכרן:** `0385c88cdc5a` · **תאריך סנכרון:** `2026-12-21`
+- **סה״כ נתיבים במעקב (אחרי ניקיון):** `216` · **תיקיות קוד:** `41`
+- **קבצי הקטלוג החי:** [תיקיות מימוש](.github/code-atlas/current/MODULES.md) · [עץ מלא](.github/code-atlas/current/TREE.txt) · [מפתח נתיבים](.github/code-atlas/current/paths.tsv) · [הצהרות קוד](.github/code-atlas/current/symbols.tsv)
+- **כללי נקיות וראיות:** [`EVIDENCE_ARCHIVE.md`](EVIDENCE_ARCHIVE.md) · [`.github/workflows/evidence-hygiene-guard.yml`](.github/workflows/evidence-hygiene-guard.yml)
+
+### עץ ברמה העליונה (main)
+
+```text
+  .github/  (2)
+  .gitignore
+  .pre-commit-config.yaml
+  .swiftlint.yml
+  .swiftpm/  (2)
+  AGENTS.md
+  CLAUDE.md
+  CODE_ATLAS.md
+  Demo/  (17)
+  EVIDENCE_ARCHIVE.md
+  LICENSE
+  OTPKit/  (182)
+  OTPKit.xctestplan
+  Package.resolved
+  Package.swift
+  README.markdown
+  docs/  (1)
+```
+
+### התפלגות נתיבים (main)
+
+| סוג משוער | כמות | דוגמאות |
+|---|---:|---|
+| מסכים וממשק | 53 | `Demo/OTPKitDemo/OTPDemoViewController.swift` · `Demo/OTPKitDemo/OnboardingViewController.swift` |
+| בדיקות | 42 | `OTPKit/Tests/.swiftlint.yml` · `OTPKit/Tests/AdvancedOptionsSheetTests.swift` |
+| מודלים וחוזים | 36 | `Demo/OTPKitDemo/models/OTPRegionInfo.swift` · `OTPKit/Sources/OTPKit/Core/Models/Helpers/DebugDescriptionBuilder.swift` |
+| מימוש | 31 | `Demo/OTPKitDemo/AppDelegate.swift` · `Demo/OTPKitDemo/SceneDelegate.swift` |
+| משאבים ונכסים | 27 | `.gitignore` · `.swiftpm/xcode/package.xcworkspace/contents.xcworkspacedata` |
+| בנייה וכלים | 11 | `.github/workflows/evidence-hygiene-guard.yml` · `.github/workflows/test.yaml` |
+| שירותים וליבה | 10 | `OTPKit/Sources/OTPKit/Core/Helper/Haptic/HapticManager.swift` · `OTPKit/Sources/OTPKit/Core/Helper/Location/LocationManager.swift` |
+| תיעוד | 6 | `AGENTS.md` · `CLAUDE.md` |
+<!-- /code-atlas-live-sync-20261221 -->
+
 [תיקיות מימוש](.github/code-atlas/MODULES.md) · [עץ מלא](.github/code-atlas/TREE.txt) · [מפתח נתיבים](.github/code-atlas/paths.tsv) · [הצהרות נבחרות](.github/code-atlas/symbols.tsv)
 
 **בחירת גרסה** · המדריך להלן מתייחס לענף ברירת המחדל `main`. לפני עריכה השוו את ענף העבודה ואת מזהה הגרסה. המפה מתעדת את מבנה הפרויקט ואינה מעניקה הרשאות כתיבה.
