@@ -1,0 +1,35 @@
+# otpkit · fix/hila-itinerary-fares-20261213 · 1305cbffa2 · 206 tracked paths (synced 2026-12-21)
+
+.github/  (2)
+  .github/workflows/  (2)
+.gitignore
+.pre-commit-config.yaml
+.swiftlint.yml
+.swiftpm/  (2)
+  .swiftpm/xcode/  (2)
+    .swiftpm/xcode/package.xcworkspace/  (1)
+    .swiftpm/xcode/xcshareddata/  (1)
+AGENTS.md
+CLAUDE.md
+Demo/  (17)
+  Demo/OTPKitDemo.xcodeproj/  (4)
+    Demo/OTPKitDemo.xcodeproj/project.xcworkspace/  (2)
+    Demo/OTPKitDemo.xcodeproj/xcshareddata/  (1)
+  Demo/OTPKitDemo/  (12)
+    Demo/OTPKitDemo/Assets.xcassets/  (5)
+    Demo/OTPKitDemo/models/  (1)
+EVIDENCE_ARCHIVE.md
+LICENSE
+OTPKit.xctestplan
+OTPKit/  (173)
+  OTPKit/Sources/  (138)
+    OTPKit/Sources/OTPKit/  (138)
+  OTPKit/Tests/  (34)
+    OTPKit/Tests/Fixtures/  (11)
+    OTPKit/Tests/Helpers/  (6)
+Package.resolved
+Package.swift
+README.markdown
+docs/  (1)
+  docs/superpowers/  (1)
+    docs/superpowers/specs/  (1)
