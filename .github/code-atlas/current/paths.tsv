@@ -1,14 +1,14 @@
 path	size	category
 .github/workflows/evidence-hygiene-guard.yml	3799	בנייה וכלים
-.github/workflows/test.yaml	2634	בנייה וכלים
+.github/workflows/test.yaml	2654	בנייה וכלים
 .gitignore	619	משאבים ונכסים
 .pre-commit-config.yaml	646	בנייה וכלים
 .swiftlint.yml	174	בנייה וכלים
 .swiftpm/xcode/package.xcworkspace/contents.xcworkspacedata	135	משאבים ונכסים
 .swiftpm/xcode/xcshareddata/xcschemes/OTPKit.xcscheme	2895	בנייה וכלים
-AGENTS.md	2235	תיעוד
-CLAUDE.md	7581	תיעוד
-CODE_ATLAS.md	11494	תיעוד
+AGENTS.md	2931	תיעוד
+CLAUDE.md	8277	תיעוד
+CODE_ATLAS.md	13726	תיעוד
 Demo/OTPKitDemo-Info.plist	1532	בנייה וכלים
 Demo/OTPKitDemo.xcodeproj/project.pbxproj	18504	בנייה וכלים
 Demo/OTPKitDemo.xcodeproj/project.xcworkspace/contents.xcworkspacedata	135	משאבים ונכסים
@@ -20,16 +20,18 @@ Demo/OTPKitDemo/Assets.xcassets/AppIcon.appiconset/AppIcon.png	958822	משאבי
 Demo/OTPKitDemo/Assets.xcassets/AppIcon.appiconset/Contents.json	1463	משאבים ונכסים
 Demo/OTPKitDemo/Assets.xcassets/Contents.json	63	משאבים ונכסים
 Demo/OTPKitDemo/Assets.xcassets/obaTheme.colorset/Contents.json	689	משאבים ונכסים
-Demo/OTPKitDemo/OTPDemoViewController.swift	7857	מסכים וממשק
+Demo/OTPKitDemo/DemoGetOffAlertProvider.swift	1519	שירותים וליבה
+Demo/OTPKitDemo/OTPDemoViewController.swift	7944	מסכים וממשק
 Demo/OTPKitDemo/OTPKitDemo.entitlements	322	בנייה וכלים
 Demo/OTPKitDemo/OnboardingViewController.swift	5645	מסכים וממשק
 Demo/OTPKitDemo/SceneDelegate.swift	2219	מימוש
 Demo/OTPKitDemo/_SEA_10_Layover.gpx	389	משאבים ונכסים
 Demo/OTPKitDemo/models/OTPRegionInfo.swift	2262	מודלים וחוזים
-EVIDENCE_ARCHIVE.md	1229	תיעוד
+EVIDENCE_ARCHIVE.md	1490	תיעוד
 LICENSE	571	משאבים ונכסים
 OTPKit.xctestplan	430	בנייה וכלים
 OTPKit/.gitignore	159	משאבים ונכסים
+OTPKit/Sources/OTPKit/Core/Alerts/GetOffAlertProvider.swift	2206	שירותים וליבה
 OTPKit/Sources/OTPKit/Core/Enums.swift	446	מימוש
 OTPKit/Sources/OTPKit/Core/Extensions/ColorExtension.swift	920	מימוש
 OTPKit/Sources/OTPKit/Core/Extensions/DateFormatterExtension.swift	3117	מימוש
@@ -81,14 +83,14 @@ OTPKit/Sources/OTPKit/Core/Models/OTP/WalkingDistance.swift	1311	מודלים ו
 OTPKit/Sources/OTPKit/Core/Models/OTPThemeConfiguration.swift	941	מודלים וחוזים
 OTPKit/Sources/OTPKit/Core/Models/Polyline/Polyline.swift	13882	מודלים וחוזים
 OTPKit/Sources/OTPKit/Core/Models/Trip.swift	317	מודלים וחוזים
-OTPKit/Sources/OTPKit/Core/Notifications.swift	2214	מימוש
+OTPKit/Sources/OTPKit/Core/Notifications.swift	2386	מימוש
 OTPKit/Sources/OTPKit/Core/OTPConfiguration.swift	2430	מימוש
 OTPKit/Sources/OTPKit/Core/Previews/PreviewHelpers.swift	4991	מסכים וממשק
 OTPKit/Sources/OTPKit/Core/Services/UserDefaultsServices.swift	9404	שירותים וליבה
 OTPKit/Sources/OTPKit/Core/TripProgress/TripProgress.swift	17313	מימוש
 OTPKit/Sources/OTPKit/Core/Types/OTPKitError.swift	2353	מודלים וחוזים
 OTPKit/Sources/OTPKit/Core/Types/Types.swift	151	מודלים וחוזים
-OTPKit/Sources/OTPKit/Core/Utilities/Formatters.swift	4179	מימוש
+OTPKit/Sources/OTPKit/Core/Utilities/Formatters.swift	6259	מימוש
 OTPKit/Sources/OTPKit/Core/Utilities/Localization.swift	1898	מימוש
 OTPKit/Sources/OTPKit/Core/Utilities/Utilities.swift	143	מימוש
 OTPKit/Sources/OTPKit/Network/APIService.swift	565	שירותים וליבה
@@ -122,9 +124,10 @@ OTPKit/Sources/OTPKit/Presentation/Sheets/Directions/DirectionsSheetView.swift	1
 OTPKit/Sources/OTPKit/Presentation/Sheets/Directions/FareQuotesView.swift	3259	מסכים וממשק
 OTPKit/Sources/OTPKit/Presentation/Sheets/Directions/ItineraryDetailsView.swift	3832	מסכים וממשק
 OTPKit/Sources/OTPKit/Presentation/Sheets/Directions/ItineraryServiceAlertsView.swift	3274	מסכים וממשק
+OTPKit/Sources/OTPKit/Presentation/Sheets/Directions/Rail/GetOffAlertButton.swift	3282	מסכים וממשק
 OTPKit/Sources/OTPKit/Presentation/Sheets/Directions/Rail/InTripRailView.swift	10093	מסכים וממשק
 OTPKit/Sources/OTPKit/Presentation/Sheets/Directions/Rail/RailMarkColumn.swift	2863	מסכים וממשק
-OTPKit/Sources/OTPKit/Presentation/Sheets/Directions/Rail/RailRowContentViews.swift	18564	מסכים וממשק
+OTPKit/Sources/OTPKit/Presentation/Sheets/Directions/Rail/RailRowContentViews.swift	18609	מסכים וממשק
 OTPKit/Sources/OTPKit/Presentation/Sheets/Directions/Rail/RailRowView.swift	5182	מסכים וממשק
 OTPKit/Sources/OTPKit/Presentation/Sheets/Directions/Rail/RouteBadge.swift	1929	מסכים וממשק
 OTPKit/Sources/OTPKit/Presentation/Sheets/Directions/Rail/TipContentView.swift	14177	מסכים וממשק
@@ -150,25 +153,25 @@ OTPKit/Sources/OTPKit/Presentation/Sheets/TripPlanner/TripPlannerResultsView.swi
 OTPKit/Sources/OTPKit/Presentation/TopControls/RouteInputRow.swift	1670	מימוש
 OTPKit/Sources/OTPKit/Presentation/TopControls/TopControlsOverlay.swift	4257	מימוש
 OTPKit/Sources/OTPKit/Presentation/TopControls/TripOptionsSummaryView.swift	7529	מסכים וממשק
-OTPKit/Sources/OTPKit/Presentation/TripPlanner.swift	6014	מימוש
+OTPKit/Sources/OTPKit/Presentation/TripPlanner.swift	6554	מימוש
 OTPKit/Sources/OTPKit/Presentation/TripPlanner/TripPlannerChrome.swift	1513	מימוש
 OTPKit/Sources/OTPKit/Presentation/TripPlanner/TripPlannerView.swift	9045	מסכים וממשק
 OTPKit/Sources/OTPKit/Presentation/ViewModel/TripPlannerViewModel+EmptyPlan.swift	1197	מסכים וממשק
-OTPKit/Sources/OTPKit/Presentation/ViewModel/TripPlannerViewModel.swift	19310	מסכים וממשק
-OTPKit/Sources/OTPKit/Resources/ar.lproj/Localizable.strings	16383	משאבים ונכסים
-OTPKit/Sources/OTPKit/Resources/en.lproj/Localizable.strings	13412	משאבים ונכסים
-OTPKit/Sources/OTPKit/Resources/es.lproj/Localizable.strings	14398	משאבים ונכסים
-OTPKit/Sources/OTPKit/Resources/fil.lproj/Localizable.strings	14681	משאבים ונכסים
-OTPKit/Sources/OTPKit/Resources/fr.lproj/Localizable.strings	14874	משאבים ונכסים
-OTPKit/Sources/OTPKit/Resources/he.lproj/Localizable.strings	16283	משאבים ונכסים
-OTPKit/Sources/OTPKit/Resources/it.lproj/Localizable.strings	14462	משאבים ונכסים
-OTPKit/Sources/OTPKit/Resources/ko.lproj/Localizable.strings	14489	משאבים ונכסים
-OTPKit/Sources/OTPKit/Resources/pl.lproj/Localizable.strings	14329	משאבים ונכסים
-OTPKit/Sources/OTPKit/Resources/pt-BR.lproj/Localizable.strings	14380	משאבים ונכסים
-OTPKit/Sources/OTPKit/Resources/ru.lproj/Localizable.strings	18836	משאבים ונכסים
-OTPKit/Sources/OTPKit/Resources/vi.lproj/Localizable.strings	15503	משאבים ונכסים
-OTPKit/Sources/OTPKit/Resources/zh-Hans.lproj/Localizable.strings	13118	משאבים ונכסים
-OTPKit/Sources/OTPKit/Resources/zh-Hant.lproj/Localizable.strings	13189	משאבים ונכסים
+OTPKit/Sources/OTPKit/Presentation/ViewModel/TripPlannerViewModel.swift	19557	מסכים וממשק
+OTPKit/Sources/OTPKit/Resources/ar.lproj/Localizable.strings	16522	משאבים ונכסים
+OTPKit/Sources/OTPKit/Resources/en.lproj/Localizable.strings	13516	משאבים ונכסים
+OTPKit/Sources/OTPKit/Resources/es.lproj/Localizable.strings	14512	משאבים ונכסים
+OTPKit/Sources/OTPKit/Resources/fil.lproj/Localizable.strings	14809	משאבים ונכסים
+OTPKit/Sources/OTPKit/Resources/fr.lproj/Localizable.strings	14992	משאבים ונכסים
+OTPKit/Sources/OTPKit/Resources/he.lproj/Localizable.strings	16402	משאבים ונכסים
+OTPKit/Sources/OTPKit/Resources/it.lproj/Localizable.strings	14583	משאבים ונכסים
+OTPKit/Sources/OTPKit/Resources/ko.lproj/Localizable.strings	14603	משאבים ונכסים
+OTPKit/Sources/OTPKit/Resources/pl.lproj/Localizable.strings	14451	משאבים ונכסים
+OTPKit/Sources/OTPKit/Resources/pt-BR.lproj/Localizable.strings	14504	משאבים ונכסים
+OTPKit/Sources/OTPKit/Resources/ru.lproj/Localizable.strings	19012	משאבים ונכסים
+OTPKit/Sources/OTPKit/Resources/vi.lproj/Localizable.strings	15625	משאבים ונכסים
+OTPKit/Sources/OTPKit/Resources/zh-Hans.lproj/Localizable.strings	13219	משאבים ונכסים
+OTPKit/Sources/OTPKit/Resources/zh-Hant.lproj/Localizable.strings	13290	משאבים ונכסים
 OTPKit/Tests/.swiftlint.yml	135	בדיקות
 OTPKit/Tests/AdvancedOptionsSheetTests.swift	10319	בדיקות
 OTPKit/Tests/DirectionLegViewTests.swift	4622	בדיקות
@@ -185,6 +188,8 @@ OTPKit/Tests/Fixtures/otp_response_success.json	4129	בדיקות
 OTPKit/Tests/Fixtures/otp_response_unknown_error.json	419	בדיקות
 OTPKit/Tests/Fixtures/plan_basic_case.json	16139	בדיקות
 OTPKit/Tests/Fixtures/plan_full_response.json	98326	בדיקות
+OTPKit/Tests/FormattersTests.swift	4365	בדיקות
+OTPKit/Tests/GetOffAlertTests.swift	11816	בדיקות
 OTPKit/Tests/GraphQLAPIServiceTests.swift	25800	בדיקות
 OTPKit/Tests/Helpers/Fixtures.swift	2509	בדיקות
 OTPKit/Tests/Helpers/MockDataLoader.swift	5022	בדיקות
@@ -213,5 +218,6 @@ OTPKit/Tests/VehicleRentalSourceTests.swift	19523	בדיקות
 OTPKit/Tests/VehicleRentalTests.swift	6864	בדיקות
 Package.resolved	666	משאבים ונכסים
 Package.swift	1328	בנייה וכלים
-README.markdown	9832	תיעוד
+README.markdown	11022	תיעוד
+UPSTREAM_FORK.md	1541	תיעוד
 docs/superpowers/specs/2026-07-28-graphql-api-service-design.md	6211	תיעוד
