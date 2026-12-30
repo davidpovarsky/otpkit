@@ -1,4 +1,4 @@
-# otpkit · main · 0385c88cdc · 216 tracked paths (synced 2026-12-21)
+# otpkit · upstream-sync/otpkit-20261222 · a76b9a5543 · 222 tracked paths (synced 2026-12-21)
 
 .github/  (2)
   .github/workflows/  (2)
@@ -12,25 +12,26 @@
 AGENTS.md
 CLAUDE.md
 CODE_ATLAS.md
-Demo/  (17)
+Demo/  (18)
   Demo/OTPKitDemo.xcodeproj/  (4)
     Demo/OTPKitDemo.xcodeproj/project.xcworkspace/  (2)
     Demo/OTPKitDemo.xcodeproj/xcshareddata/  (1)
-  Demo/OTPKitDemo/  (12)
+  Demo/OTPKitDemo/  (13)
     Demo/OTPKitDemo/Assets.xcassets/  (5)
     Demo/OTPKitDemo/models/  (1)
 EVIDENCE_ARCHIVE.md
 LICENSE
 OTPKit.xctestplan
-OTPKit/  (182)
-  OTPKit/Sources/  (139)
-    OTPKit/Sources/OTPKit/  (139)
-  OTPKit/Tests/  (42)
+OTPKit/  (186)
+  OTPKit/Sources/  (141)
+    OTPKit/Sources/OTPKit/  (141)
+  OTPKit/Tests/  (44)
     OTPKit/Tests/Fixtures/  (12)
     OTPKit/Tests/Helpers/  (6)
 Package.resolved
 Package.swift
 README.markdown
+UPSTREAM_FORK.md
 docs/  (1)
   docs/superpowers/  (1)
     docs/superpowers/specs/  (1)
